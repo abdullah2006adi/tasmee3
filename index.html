@@ -411,6 +411,12 @@ table.res{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular
 .modes{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:5px;border-radius:16px;flex-wrap:wrap;justify-self:start;box-shadow:var(--sh1)}
 .modes button{border:0;background:transparent;padding:8px 18px;border-radius:11px;cursor:pointer;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
 .modes button:hover{color:var(--ink)}
+.noerr{justify-self:start;margin-top:-8px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:var(--sh1)}
+.noerr:hover{border-color:var(--accent)}
+.noerr[aria-pressed="true"]{background:#FFF1D6;border-color:#E59A12;color:#8A5200}
+:root[data-mode="dark"] .noerr[aria-pressed="true"]{background:rgba(229,154,18,.16);color:#F6C56B}
+.noerr-note{margin:-10px 0 0;color:#8A5200;font-size:.86rem;justify-self:start}
+:root[data-mode="dark"] .noerr-note{color:#F6C56B}
 .modes button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 16px -10px var(--accent)}
 .res th.sv{min-width:88px;line-height:1.3}
 .res th.sv small{display:block;font-weight:400;color:var(--muted);font-size:.7rem}
@@ -982,6 +988,8 @@ const errList = (r, a) => oldErrs(r, a).map(xPlain).concat(marksOf(r, a).map(mar
 const errCount = (r, a) => oldErrs(r, a).length + marksOf(r, a).reduce((n, m) => n + mLen(m), 0);
 const wordsOf = (sh, a) => Q[sh.surah - 1][1][a - 1].split(/\s+/).filter(Boolean);
 
+/* IGN: عرض النتائج بغض النظر عن أخطاء النطق (في تبويب النتائج فقط) */
+let IGN = false;
 function calc(sh, sid) {
   const r = sh.recs[sid] || { s: {}, e: {} };
   const n = sh.to - sh.from + 1;
@@ -993,7 +1001,7 @@ function calc(sh, sid) {
   }
   const touched = (c2 + c1 + c0 + err) > 0, absent = !!r.absent;
   const pct = n ? sum * 100 / (2 * n) : 0;
-  const fin = Math.max(0, pct - err);
+  const fin = Math.max(0, pct - (IGN ? 0 : err));
   const oral = oralOf(fin);
   return { n, sum, c2, c1, c0, err, pct, fin, oral, touched, absent, ev: touched || absent, done: c2 + c1 + c0, date: r.date || '', g: grade(fin) };
 }
@@ -1031,6 +1039,7 @@ function render() {
   $('#demo-banner').hidden = !S.classes.some(c => c.demo);
   const PG = { recite: ['التسميع', 'سجّل تسميع كل طالب آية آية'], results: ['النتائج', 'درجات الشعبة في كل سورة، والتصدير إلى Excel'], stats: ['إحصاء الشُّعب', 'نِسب الشعب والطلاب المتميزون'], sched: ['المواعيد', 'توزيع مواعيد التسميع على الطلاب حسب مستوياتهم وإبلاغهم بها'], classes: ['الشُّعب', 'الشعب وأسماء الطلاب وأرقام أولياء الأمور والإعدادات'] }[S.ui.tab];
   $('#pgTitle').textContent = PG[0]; $('#pgSub').textContent = PG[1];
+  IGN = S.ui.tab === 'results' && !!S.ui.noErr;
   ({ classes: rClasses, recite: rRecite, results: rResults, stats: rStats, sched: rSched })[S.ui.tab]();
   setHdr();
 }
@@ -2012,7 +2021,8 @@ function waPhone(p) {
   else if (d.length <= 9 && cc && !d.startsWith(cc)) d = cc + d;
   return d.length >= 8 ? d : '';
 }
-function sheetReport(sh, s) {
+function sheetReport(sh, s) { const ig = IGN; IGN = false; try { return sheetReport0(sh, s); } finally { IGN = ig; } }
+function sheetReport0(sh, s) {
   const k = calc(sh, s.id), L = [];
   L.push('السلام عليكم ورحمة الله وبركاته', 'السيد الفاضل ولي أمر الطالب: *' + s.name + '* حفظه الله', '🔵🔵');
   L.push('نفيدكم بنتيجة تسميع *سورة ' + sname(sh.surah) + '*' + (fullRange(sh) ? '' : ' (الآيات ' + sh.from + '–' + sh.to + ')') + ':');
@@ -2092,8 +2102,11 @@ const waBtn = (attr, s) => `<button type="button" class="wa-mini" ${attr} title=
 const modeBar = () => `<div class="modes" role="tablist" aria-label="طريقة العرض">
     <button type="button" data-mode="sheet" aria-selected="${S.ui.resMode !== 'class' && S.ui.resMode !== 'review'}">نتائج سورة واحدة</button>
     <button type="button" data-mode="class" aria-selected="${S.ui.resMode === 'class'}">درجات الطلاب في كل السور</button>
-    <button type="button" data-mode="review" aria-selected="${S.ui.resMode === 'review'}">الطلاب الذين يراجَعون</button></div>`;
+    <button type="button" data-mode="review" aria-selected="${S.ui.resMode === 'review'}">الطلاب الذين يراجَعون</button></div>
+    <button type="button" class="noerr" id="x-noerr" aria-pressed="${!!S.ui.noErr}" title="عند تفعيله تُحسب الدرجات من الآيات فقط، دون خصم أخطاء النطق">${S.ui.noErr ? '✓ ' : ''}بغض النظر عن أخطاء النطق</button>
+    ${S.ui.noErr ? '<p class="noerr-note">الدرجات المعروضة الآن محسوبة دون خصم أخطاء النطق، وهذا في النتائج فقط؛ أما كشف التسميع والتقرير فيبقيان كما هما.</p>' : ''}`;
 function bindModes() {
+  const ne = $('#x-noerr'); if (ne) ne.addEventListener('click', () => { S.ui.noErr = !S.ui.noErr; IGN = S.ui.noErr; save(); rResults(); });
   $$('#v-results [data-mode]').forEach(b => b.addEventListener('click', () => { S.ui.resMode = b.dataset.mode; save(); rResults(); }));
 }
 /* ---------- results: students marked «يراجَع الطالب» ---------- */
@@ -2855,6 +2868,7 @@ function repMenuKeys(e) { if (e.key === 'Escape') closeRepMenu(); }
 const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 10.5v6.5M9.3 14.3 12 17l2.7-2.7"/></svg>';
 /* زر «تقرير PDF»: مربعان كبيران، تصدير الملف أو الإرسال للواتساب */
 function reportPDF(sh, sid) {
+  IGN = false;
   const D = repData(sh, sid);
   if (!D.st) return;
   if (!D.k.ev) { toast('لم يُقيَّم هذا الطالب بعد، سجّل تسميعه أولاً', true); return; }
