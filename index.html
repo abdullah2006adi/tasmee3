@@ -197,7 +197,15 @@ main{padding-block:26px 64px;display:grid;gap:20px;width:100%}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
-.work{display:grid;grid-template-columns:clamp(290px,19vw,340px) minmax(0,1fr);gap:20px;align-items:start}
+.work{display:grid;grid-template-columns:var(--rw,clamp(290px,19vw,340px)) minmax(0,1fr);gap:20px;align-items:start;position:relative}
+.rsz{position:absolute;top:0;bottom:0;inset-inline-start:calc(var(--rw,clamp(290px,19vw,340px)) + 2px);width:16px;cursor:col-resize;z-index:3;touch-action:none;display:flex;justify-content:center}
+.rsz{background:linear-gradient(var(--accent),var(--accent)) center/3px 0 no-repeat;transition:background-size .15s}
+.rsz:hover,.rsz.on{background-size:3px 100%}
+.rsz::before{content:"";position:sticky;top:calc(50vh - 26px);margin-top:120px;width:7px;height:52px;border-radius:7px;background:var(--line-2);box-shadow:0 0 0 2px var(--bg)}
+.rsz:hover::before,.rsz.on::before{background:var(--accent)}
+.work.folded .rsz{display:none}
+body.rsz-drag{cursor:col-resize;-webkit-user-select:none;user-select:none}
+@media (max-width:900px){ .rsz{display:none} }
 .roster{position:sticky;top:calc(var(--hdr) + 16px);max-height:calc(100vh - var(--hdr) - 32px);overflow:auto;padding:0;scrollbar-width:thin}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;padding:18px 18px 10px;position:sticky;top:0;background:var(--surface);z-index:1;border-bottom:1px solid var(--line)}
 .rhead{flex-wrap:wrap;row-gap:10px}
@@ -1276,7 +1284,7 @@ function rRecite() {
     const mk = MK && MK.sh === sh.id && MK.st === S.ui.student ? MK : null;
     if (!mk) MK = null;
     for (let a = sh.from; a <= sh.to; a++) rows += ayahRow(sh, r, a, mk && mk.a === a ? mk.mode : false);
-    html += `<div class="work${S.ui.rosterFold ? ' folded' : ''}">
+    html += `<div class="work${S.ui.rosterFold ? ' folded' : ''}"${S.ui.rosterW ? ` style="--rw:${S.ui.rosterW}px"` : ''}><div class="rsz" id="r-rsz" title="اسحب لتعريض قائمة الطلاب أو تضييقها · ضغطتان لإرجاعها" aria-hidden="true"></div>
       <aside class="panel roster" aria-label="قائمة الطلاب">
         <div class="rhead"><b>الطلاب</b><small id="r-done">${doneTxt(sh, studs)}</small><button type="button" class="rfold" id="r-fold" title="طي قائمة الطلاب" aria-label="طي قائمة الطلاب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/><path d="m9 10 2 2-2 2"/></svg></button><div class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="sq-in" type="search" placeholder="ابحث عن طالب في كل الشعب…" aria-label="البحث عن طالب بالاسم في كل الشعب" autocomplete="off"><ul class="sq-list" role="listbox"></ul></div></div>
         <ol id="roster">${studs.map((s, i) => rosterItem(sh, s, i)).join('')}</ol>
@@ -1318,6 +1326,15 @@ function rRecite() {
   $('#r-open').addEventListener('click', openSheet);
   bindChips();
   { const sp = $('#r-shpick'); if (sp) sp.addEventListener('change', e => { S.ui.sheet = e.target.value; S.ui.student = null; save(); rRecite(); }); }
+  { const h = $('#r-rsz'), w = $('.work');
+    if (h && w) {
+      let st = null;
+      h.addEventListener('pointerdown', e => { e.preventDefault(); const ro = $('.roster'); st = { x: e.clientX, w: ro ? ro.getBoundingClientRect().width : 300 }; h.setPointerCapture(e.pointerId); h.classList.add('on'); document.body.classList.add('rsz-drag'); });
+      h.addEventListener('pointermove', e => { if (!st) return; const rtl = getComputedStyle(w).direction === 'rtl'; const nw = Math.round(Math.min(Math.max(st.w + (rtl ? st.x - e.clientX : e.clientX - st.x), 200), Math.min(720, w.clientWidth * 0.6))); w.style.setProperty('--rw', nw + 'px'); });
+      const end = () => { if (!st) return; st = null; h.classList.remove('on'); document.body.classList.remove('rsz-drag'); const v = parseInt(w.style.getPropertyValue('--rw')); if (v) { S.ui.rosterW = v; save(); } };
+      h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+      h.addEventListener('dblclick', () => { delete S.ui.rosterW; w.style.removeProperty('--rw'); save(); });
+    } }
   { const f = $('#r-fold'), u = $('#r-unfold'), set = on => { S.ui.rosterFold = on; save(); const w = $('.work'); if (w) w.classList.toggle('folded', on); };
     if (f) f.addEventListener('click', () => set(true)); if (u) u.addEventListener('click', () => set(false)); }
   bindStuSearch();
