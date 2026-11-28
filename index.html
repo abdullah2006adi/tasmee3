@@ -1597,6 +1597,21 @@ function delMark(a, row) {
   else { r.w[a].splice(+row.dataset.m, 1); if (!r.w[a].length) delete r.w[a]; }
   changed(); redraw(a, liOf(a).classList.contains('revmode') ? 'rev' : liOf(a).classList.contains('marking') ? 'err' : false);
 }
+/* سجل تظليل الأحمر لكل خانة: Ctrl+Z داخل الخانة يتراجع عن التظليل فقط ولا يمسح المكتوب */
+const RU = new WeakMap();
+function undoRed(box) {
+  const hist = RU.get(box); if (!hist || !hist.length) return false;
+  const chars = mxChars(box), full = chars.map(c => c.c).join('');
+  while (hist.length) {
+    const h = hist.pop(); let st = h.st;
+    if (full.slice(st, st + h.txt.length) !== h.txt) { st = full.indexOf(h.txt); if (st < 0) continue; }
+    h.prev.forEach((r, k) => { if (chars[st + k]) chars[st + k].r = r; });
+    box.innerHTML = xHtml(mxSer(chars)); mxCaret(box, st + h.txt.length);
+    editMark(+box.closest('li').dataset.a, box); changed();
+    return true;
+  }
+  return false;
+}
 /* حروف الخانة مع حالة اللون الأحمر لكل حرف */
 function mxChars(box) {
   const out = [];
@@ -1673,6 +1688,7 @@ function bindAyat(ay) {
     const rg = sel.getRangeAt(0), pre = document.createRange(); pre.selectNodeContents(box); pre.setEnd(rg.startContainer, rg.startOffset);
     const st = pre.toString().length, en = st + rg.toString().length; if (en <= st) return;
     const chars = mxChars(box), allRed = chars.slice(st, en).every(c => c.r);
+    const hist = RU.get(box) || []; hist.push({ st, en, prev: chars.slice(st, en).map(c => c.r), txt: chars.slice(st, en).map(c => c.c).join('') }); RU.set(box, hist);
     for (let i = st; i < en && i < chars.length; i++) chars[i].r = !allRed;
     box.innerHTML = xHtml(mxSer(chars)); mxCaret(box, en);
     editMark(+box.closest('li').dataset.a, box); changed();
@@ -1695,6 +1711,7 @@ function onKey(e) {
     return;
   }
   if (inp && e.key === 'Enter') { e.preventDefault(); changed(); }
+  if (inp && (e.ctrlKey || e.metaKey) && !e.shiftKey && /^[zZئ]$/.test(e.key)) { e.stopPropagation(); if (undoRed(inp)) e.preventDefault(); }
 }
 function changed() {
   const sh = cur(), studs = cls(sh.classId).students;
@@ -2906,7 +2923,7 @@ $('#reload').addEventListener('click', () => location.reload());
 $('#sync').addEventListener('click', () => { const p = $('#sync-panel'); if (p && !p.hidden) closeSync(); else syncPanel(); });
 initSync();
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z' || e.key === 'ئ') && S.ui.tab === 'recite' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) { e.preventDefault(); undo(); }
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z' || e.key === 'ئ') && S.ui.tab === 'recite' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName) && !(document.activeElement && document.activeElement.isContentEditable)) { e.preventDefault(); undo(); }
 });
 /* الوضع النهاري والليلي */
 (function () {
