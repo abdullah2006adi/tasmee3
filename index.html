@@ -411,10 +411,10 @@ table.res{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular
 .modes{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:5px;border-radius:16px;flex-wrap:wrap;justify-self:start;box-shadow:var(--sh1)}
 .modes button{border:0;background:transparent;padding:8px 18px;border-radius:11px;cursor:pointer;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
 .modes button:hover{color:var(--ink)}
-.noerr{justify-self:start;margin-top:-8px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:var(--sh1)}
+.btn.noerr{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-weight:700}
 .noerr:hover{border-color:var(--accent)}
-.noerr[aria-pressed="true"]{background:#FFF1D6;border-color:#E59A12;color:#8A5200}
-:root[data-mode="dark"] .noerr[aria-pressed="true"]{background:rgba(229,154,18,.16);color:#F6C56B}
+.btn.noerr[aria-pressed="true"]{background:#FFF1D6;border-color:#E59A12;color:#8A5200}
+:root[data-mode="dark"] .btn.noerr[aria-pressed="true"]{background:rgba(229,154,18,.16);color:#F6C56B}
 .noerr-note{margin:-10px 0 0;color:#8A5200;font-size:.86rem;justify-self:start}
 :root[data-mode="dark"] .noerr-note{color:#F6C56B}
 .modes button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 16px -10px var(--accent)}
@@ -1763,6 +1763,7 @@ function rResults() {
     <section class="panel bar">
       <label class="fld grow"><span>الكشف</span><select id="x-sheet">${S.sheets.map(s => `<option value="${s.id}"${s.id === sh.id ? ' selected' : ''}>${esc(sheetLabel(s))}</option>`).join('')}</select></label>
       <label class="fld"><span>ترتيب الجدول</span><select id="x-sort"><option value="list"${S.ui.resSort === 'list' ? ' selected' : ''}>حسب القائمة</option><option value="rank"${S.ui.resSort === 'rank' ? ' selected' : ''}>حسب أفضل تسميع</option></select></label>
+      ${noErrBtn()}
       <button class="btn primary" id="x-xlsx">تصدير إلى Excel</button>
       <button class="btn ghost" id="x-edit">فتح في التسميع</button>
       <button class="btn danger" id="x-del" data-msg="حذف هذا الكشف؟">حذف الكشف</button>
@@ -2103,8 +2104,8 @@ const modeBar = () => `<div class="modes" role="tablist" aria-label="طريقة 
     <button type="button" data-mode="sheet" aria-selected="${S.ui.resMode !== 'class' && S.ui.resMode !== 'review'}">نتائج سورة واحدة</button>
     <button type="button" data-mode="class" aria-selected="${S.ui.resMode === 'class'}">درجات الطلاب في كل السور</button>
     <button type="button" data-mode="review" aria-selected="${S.ui.resMode === 'review'}">الطلاب الذين يراجَعون</button></div>
-    <button type="button" class="noerr" id="x-noerr" aria-pressed="${!!S.ui.noErr}" title="عند تفعيله تُحسب الدرجات من الآيات فقط، دون خصم أخطاء النطق">${S.ui.noErr ? '✓ ' : ''}بغض النظر عن أخطاء النطق</button>
     ${S.ui.noErr ? '<p class="noerr-note">الدرجات المعروضة الآن محسوبة دون خصم أخطاء النطق، وهذا في النتائج فقط؛ أما كشف التسميع والتقرير فيبقيان كما هما.</p>' : ''}`;
+const noErrBtn = () => `<button type="button" class="btn noerr" id="x-noerr" aria-pressed="${!!S.ui.noErr}" title="عند تفعيله تُحسب الدرجات من الآيات فقط، دون خصم أخطاء النطق">${S.ui.noErr ? '✓ ' : ''}بغض النظر عن أخطاء النطق</button>`;
 function bindModes() {
   const ne = $('#x-noerr'); if (ne) ne.addEventListener('click', () => { S.ui.noErr = !S.ui.noErr; IGN = S.ui.noErr; save(); rResults(); });
   $$('#v-results [data-mode]').forEach(b => b.addEventListener('click', () => { S.ui.resMode = b.dataset.mode; save(); rResults(); }));
@@ -2131,6 +2132,7 @@ function rResultsReview() {
   v.innerHTML = `${modeBar()}
     <section class="panel bar">
       <label class="fld grow"><span>الشعبة</span><select id="rv-class"><option value="all"${F === 'all' ? ' selected' : ''}>جميع الشعب (${total})</option>${cnt.map(x => `<option value="${x.c.id}"${x.c.id === F ? ' selected' : ''}>${esc(cname(x.c))} (${x.n})</option>`).join('')}</select></label>
+      ${noErrBtn()}
     </section>
     ${rows.length ? `<div class="tscroll"><table class="res rv">
       <thead><tr><th>م</th><th class="nm">اسم الطالب</th><th>الشعبة</th><th>السورة</th><th>الدرجة النهائية</th><th>التقدير</th><th>الآية - الكلمة</th><th>تاريخ التقييم</th><th>ملاحظات</th><th></th></tr></thead>
@@ -2178,6 +2180,7 @@ function rResultsClass() {
     <section class="panel bar">
       <label class="fld grow"><span>الشعبة</span><select id="xc-class">${withSheets.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(cname(x))}</option>`).join('')}</select></label>
       <label class="fld"><span>ترتيب الجدول</span><select id="xc-sort"><option value="list"${S.ui.resSort === 'list' ? ' selected' : ''}>حسب القائمة</option><option value="rank"${S.ui.resSort === 'rank' ? ' selected' : ''}>حسب أعلى متوسط</option></select></label>
+      ${noErrBtn()}
       <button class="btn primary" id="xc-xlsx">تصدير إلى Excel</button>
     </section>
     <div class="tscroll"><table class="res">
