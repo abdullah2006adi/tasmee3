@@ -1273,7 +1273,9 @@ function rRecite() {
     const st = studs.find(s => s.id === S.ui.student), idx = studs.indexOf(st);
     const r = (st && sh.recs[st.id]) || { s: {}, e: {} };
     let rows = '';
-    for (let a = sh.from; a <= sh.to; a++) rows += ayahRow(sh, r, a);
+    const mk = MK && MK.sh === sh.id && MK.st === S.ui.student ? MK : null;
+    if (!mk) MK = null;
+    for (let a = sh.from; a <= sh.to; a++) rows += ayahRow(sh, r, a, mk && mk.a === a ? mk.mode : false);
     html += `<div class="work${S.ui.rosterFold ? ' folded' : ''}">
       <aside class="panel roster" aria-label="قائمة الطلاب">
         <div class="rhead"><b>الطلاب</b><small id="r-done">${doneTxt(sh, studs)}</small><button type="button" class="rfold" id="r-fold" title="طي قائمة الطلاب" aria-label="طي قائمة الطلاب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/><path d="m9 10 2 2-2 2"/></svg></button><div class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="sq-in" type="search" placeholder="ابحث عن طالب في كل الشعب…" aria-label="البحث عن طالب بالاسم في كل الشعب" autocomplete="off"><ul class="sq-list" role="listbox"></ul></div></div>
@@ -1521,6 +1523,8 @@ function marksHtml(r, a, marking) {
   const rvRow = rv.length ? `<div class="mark rvm"><span class="mw free">يراجَع</span><span class="rvl">${rv.map(i => esc(words[i] || '')).join('، ')}</span><button type="button" class="mdel rvdel" aria-label="حذف كلمات المراجعة">✕</button></div>` : '';
   return hint + old.concat(ms).join('') + rvRow;
 }
+/* وضع تصحيح الخطأ المفتوح: يبقى بعد إعادة رسم الصفحة (الرجوع من نافذة أخرى أو وصول مزامنة) */
+let MK = null;
 function ayahRow(sh, r, a, marking) {
   const v = r.s[a], n = errCount(r, a);
   return `<li class="ayah${marking ? ' marking' : ''}${marking === 'rev' ? ' revmode' : ''}" data-a="${a}">
@@ -1539,6 +1543,8 @@ function updRow(a) {
 }
 function redraw(a, marking, focusMark) {
   const li = liOf(a); if (!li) return;
+  if (marking) MK = { sh: cur().id, st: S.ui.student, a, mode: marking === true ? 'err' : marking };
+  else if (MK && MK.a === a) MK = null;
   li.outerHTML = ayahRow(cur(), rec(), a, marking);
   if (focusMark != null) { const inp = $(`#ayat li[data-a="${a}"] .mark[data-m="${focusMark}"] .mx`); if (inp) { inp.focus({ preventScroll: true }); mxCaret(inp, inp.textContent.length); } }
 }
@@ -1640,7 +1646,7 @@ function bindAyat(ay) {
     if (e.target.closest('.ebtn')) { setMarking(a, li.classList.contains('revmode') ? false : li.classList.contains('marking') ? 'rev' : 'err'); return; }
     if (e.target.closest('.rvdel')) { const r = rec(); if (r.rv) { delete r.rv[a]; if (!Object.keys(r.rv).length) delete r.rv; } changed(); redraw(a, li.classList.contains('revmode') ? 'rev' : li.classList.contains('marking') ? 'err' : false); return; }
     if (e.target.closest('.mdel')) { delMark(a, e.target.closest('.mark')); return; }
-    if (e.target.closest('.abtn') && !li.classList.contains('marking')) cycle(a);
+    if (e.target.closest('.abtn') && !li.classList.contains('marking')) { $$('#ayat li.marking').forEach(x => redraw(+x.dataset.a, false)); cycle(a); }
   });
   ay.addEventListener('input', e => { const inp = e.target.closest('.mx'); if (inp) { if (/[{}]/.test(inp.textContent)) { const c = mxChars(inp).filter(x => x.c !== '{' && x.c !== '}'); inp.innerHTML = xHtml(mxSer(c)); mxCaret(inp, c.length); } editMark(+inp.closest('li').dataset.a, inp); } });
   ay.addEventListener('focusout', e => { if (e.target.closest('.mx')) changed(); });
@@ -1688,7 +1694,7 @@ function onKey(e) {
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); const r = rec(); if (r.s[a] != null) { delete r.s[a]; updRow(a); changed(); } return; }
     return;
   }
-  if (inp && e.key === 'Enter') { e.preventDefault(); const a = +inp.closest('li').dataset.a; changed(); setMarking(a, false); }
+  if (inp && e.key === 'Enter') { e.preventDefault(); changed(); }
 }
 function changed() {
   const sh = cur(), studs = cls(sh.classId).students;
