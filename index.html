@@ -939,6 +939,71 @@ body{padding-bottom:0}
 .unfold svg{width:17px;height:17px}
 .work.folded .unfold{display:inline-flex}
 @media (max-width:900px){ .rfold,.work.folded .unfold{display:none} }
+
+/* ===== نافذة الملاحظات: تصميم أنيق بلمسة ثلاثية الأبعاد ===== */
+#note-dlg{background:radial-gradient(1200px 700px at 50% 0%,rgba(20,90,70,.35),rgba(6,20,16,.62));-webkit-backdrop-filter:blur(6px) saturate(1.1);backdrop-filter:blur(6px) saturate(1.1)}
+#note-dlg .nd-box{width:min(1440px,calc(100vw - 64px));height:min(880px,calc(100vh - 64px));grid-template-rows:auto auto auto minmax(0,1fr);gap:16px;padding:0 24px 22px;border:1px solid rgba(255,255,255,.6);border-radius:28px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBF8F1 100%);
+  box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(0,0,0,.04) inset,0 2px 4px rgba(10,40,30,.08),0 18px 36px -10px rgba(10,40,30,.30),0 50px 90px -30px rgba(10,40,30,.45);
+  animation:ndIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes ndIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.nd-head{display:flex;align-items:center;gap:14px;margin:0 -24px;padding:16px 24px;border-radius:28px 28px 0 0;
+  background:linear-gradient(135deg,#0F5B48 0%,#167A5F 55%,#1E8F6E 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.15)}
+.nd-head > div{flex:1;min-width:0;display:grid;gap:2px}
+.nd-head b{font-size:1.15rem;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nd-head small{color:rgba(255,255,255,.78);font-size:.82rem}
+.nd-ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#7A4E00;
+  background:linear-gradient(180deg,#FFE6A3,#F3C04E);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 #B98317,0 8px 14px -6px rgba(0,0,0,.45)}
+.nd-ico svg{width:22px;height:22px}
+.nd-close{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:1rem;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.nd-close:hover{background:rgba(255,255,255,.22)}
+.nd-comp{position:relative;border-radius:18px;padding:4px;background:linear-gradient(180deg,#EDE6D6,#F7F2E7);box-shadow:inset 0 2px 5px rgba(60,45,10,.14),0 1px 0 #fff}
+#note-dlg textarea{display:block;width:100%;height:auto;min-height:0;max-height:30vh;resize:none;overflow:auto;border:1px solid transparent;border-radius:14px;background:#fff;padding:12px 16px;font-size:1.05rem;line-height:1.8;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+#note-dlg textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+#note-dlg .nd-acts{align-items:center}
+#note-dlg .nd-acts .btn{min-height:42px;border-radius:13px}
+#note-dlg .nd-acts .btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 #0B4636,0 10px 18px -10px rgba(11,70,54,.7)}
+#note-dlg .nd-acts .btn.primary:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 #0B4636}
+.nd-addlib{background:linear-gradient(180deg,#F7FBFF,#E6F0FB);box-shadow:inset 0 1px 0 #fff,0 3px 0 #B5CDEA}
+.nd-addlib:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #B5CDEA}
+#note-dlg .nd-acts [data-a="x"]:not(.nd-close){display:none}
+#note-dlg .nd-lib{border-top:0;padding:14px;border-radius:22px;background:linear-gradient(180deg,#F3EEE2,#EFE9DB);box-shadow:inset 0 2px 8px rgba(60,45,10,.10),inset 0 -1px 0 #fff}
+.nd-lh b{font-size:1.02rem;color:var(--ink);display:flex;align-items:center;gap:8px}
+.nd-lh b::before{content:"";width:8px;height:22px;border-radius:4px;background:linear-gradient(180deg,#F3C04E,#D99A1E);box-shadow:0 2px 0 #B98317}
+.nd-lh small{color:var(--muted)}
+.nd-cols{gap:14px;padding:4px 2px 10px}
+.nd-col{border:1px solid #E3DBC9;border-radius:18px;background:linear-gradient(180deg,#FFFFFF,#FBF8F2);
+  box-shadow:0 1px 0 #fff inset,0 4px 0 #E1D8C4,0 14px 24px -14px rgba(60,45,10,.35);transition:transform .15s,box-shadow .15s,border-color .15s}
+.nd-col.over{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 1px 0 #fff inset,0 6px 0 color-mix(in srgb,var(--accent) 45%,#E1D8C4),0 20px 30px -14px rgba(11,70,54,.45)}
+.nd-col header{border-bottom:1px dashed #E3DBC9;padding:12px 14px}
+.nd-col header b{font-size:.98rem}
+.nd-col header span{background:#F1EBDD;color:#8A7B57;font-weight:700;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.nd-search{background:linear-gradient(180deg,#F2FAF6,#E8F4EE);border-color:#BFE0D2;box-shadow:0 1px 0 #fff inset,0 4px 0 #BFDCCF,0 14px 24px -14px rgba(11,70,54,.35)}
+.nd-search header input{border-radius:12px;padding:9px 12px 9px 36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2390A39B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") no-repeat left 10px center/17px;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+#note-dlg .nd-col ul{gap:8px;padding:10px}
+.nd-use{border:1px solid #E6DFCF;background:linear-gradient(180deg,#FFFFFF,#F8F5EE);border-radius:13px;padding:9px 13px;box-shadow:0 1px 0 #fff inset,0 2px 0 #E6DFCF,0 6px 10px -8px rgba(60,45,10,.35);transition:transform .12s,box-shadow .12s,border-color .12s}
+.nd-use:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 55%,#E6DFCF);background:linear-gradient(180deg,#FFFFFF,#F0F8F4)}
+.nd-use:active{transform:translateY(2px);box-shadow:0 1px 0 #fff inset,0 0 0 #E6DFCF}
+.nd-rm{border:1px solid #EADFD8;background:#fff;border-radius:12px;color:#B8A9A2;box-shadow:0 2px 0 #EADFD8}
+.nd-rm:hover{color:#B42318;border-color:#F0B4AB;background:#FFF5F3}
+.nd-plus{border:2px dashed #CFC3A8;border-radius:18px;background:rgba(255,255,255,.45);transition:transform .15s,background .15s,border-color .15s}
+.nd-plus span{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.8rem;color:#fff;background:linear-gradient(180deg,#1E8F6E,#0F5B48);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #0B4636,0 10px 16px -8px rgba(11,70,54,.6)}
+.nd-plus:hover{transform:translateY(-2px);background:rgba(255,255,255,.8);border-color:var(--accent)}
+.nd-empty{text-align:center;padding:18px 8px !important;line-height:1.7}
+:root[data-mode="dark"] #note-dlg .nd-box{background:linear-gradient(180deg,#14201C,#101915);border-color:rgba(255,255,255,.08)}
+:root[data-mode="dark"] .nd-comp,:root[data-mode="dark"] #note-dlg .nd-lib{background:#0C1411;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+:root[data-mode="dark"] #note-dlg textarea{background:#16231F;color:var(--ink)}
+:root[data-mode="dark"] .nd-col{background:linear-gradient(180deg,#18251F,#141F1A);border-color:#24352E;box-shadow:0 4px 0 #0A110E,0 14px 24px -14px rgba(0,0,0,.7)}
+:root[data-mode="dark"] .nd-col header{border-color:#24352E}
+:root[data-mode="dark"] .nd-col header span{background:#22322B;color:#A9BDB4}
+:root[data-mode="dark"] .nd-search{background:linear-gradient(180deg,#14302A,#10261F)}
+:root[data-mode="dark"] .nd-use{background:linear-gradient(180deg,#1E2D27,#192621);border-color:#2A3D35;color:var(--ink);box-shadow:0 2px 0 #0A110E}
+:root[data-mode="dark"] .nd-rm{background:#1E2D27;border-color:#2A3D35;box-shadow:0 2px 0 #0A110E}
+:root[data-mode="dark"] .nd-plus{background:rgba(255,255,255,.03);border-color:#2F443B}
+:root[data-mode="dark"] .nd-search header input{background-color:#16231F;color:var(--ink);border-color:#2A3D35}
+#note-dlg .nd-col{flex-basis:clamp(220px,18vw,300px)}
+#note-dlg .nd-plus{flex-basis:110px}
+@media (max-width:760px){ #note-dlg .nd-box{width:calc(100vw - 16px);height:calc(100vh - 16px);padding:0 12px 12px} .nd-head{margin:0 -12px;padding:12px} }
 </style>
 <script>(function(){var m;try{m=localStorage.getItem('tasmee3-theme')}catch(e){}if(m==='light'||m==='dark')document.documentElement.dataset.theme=m;var d=m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.mode=d?'dark':'light'})()</script>
 </head>
@@ -1554,12 +1619,14 @@ function openNote() {
   const old = (cur().recs[S.ui.student] || {}).note || '';
   const m = document.createElement('div');
   m.id = 'note-dlg';
-  m.innerHTML = `<div class="nd-box" role="dialog" aria-label="ملاحظات"><b>ملاحظات عن ${esc(st.name)}</b><small>تُرفق في تقرير PDF ورسالة الواتساب</small>
-    <textarea id="nd-t" placeholder="اكتب ملاحظتك هنا…">${esc(old)}</textarea>
+  m.innerHTML = `<div class="nd-box" role="dialog" aria-label="ملاحظات"><div class="nd-head"><span class="nd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg></span><div><b>ملاحظات عن ${esc(st.name)}</b><small>تُرفق في تقرير PDF ورسالة الواتساب</small></div><button type="button" class="nd-close" data-a="x" aria-label="إغلاق">✕</button></div>
+    <div class="nd-comp"><textarea id="nd-t" rows="1" placeholder="اكتب ملاحظتك هنا…">${esc(old)}</textarea></div>
     <div class="nd-acts"><button type="button" class="btn primary" data-a="save">حفظ</button><button type="button" class="btn ghost nd-addlib" data-a="lib" title="ظلّل جزءاً من الرسالة ثم اضغط لإضافته إلى الرسائل الجاهزة">＋ إضافة للمكتبة</button>${old ? '<button type="button" class="btn danger" data-a="del">حذف الملاحظة</button>' : ''}<span class="sp"></span><button type="button" class="btn ghost" data-a="x">إلغاء</button></div>
     <div class="nd-lib"><div class="nd-lh"><b>نماذج جاهزة</b><small>اضغط العبارة لتُكتب مكان مؤشر الكتابة · اسحبها إلى قسم لتصنيفها</small></div><div class="nd-cols" id="nd-lib"></div></div></div>`;
   document.body.appendChild(m);
   const t = $('#nd-t', m); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  const fit = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * 0.3)) + 'px'; };
+  fit(); t.addEventListener('input', fit);
   /* مكتبة الرسائل الجاهزة: تُحفظ مع إعدادات الواتساب فتتزامن بين الأجهزة */
   const lib = () => (S.wa && Array.isArray(S.wa.notes) ? S.wa.notes : []);
   const cats = () => (S.wa && Array.isArray(S.wa.cats) ? S.wa.cats : []);
@@ -1597,7 +1664,7 @@ function openNote() {
     const [a0, a1] = caret, before = t.value.slice(0, a0), after = t.value.slice(a1);
     const pre = before && !/\s$/.test(before) ? ' ' : '', post = after && !/^\s/.test(after) ? ' ' : '';
     t.value = before + pre + x + post + after;
-    const pos = (before + pre + x).length; t.focus(); t.setSelectionRange(pos, pos); caret = [pos, pos];
+    const pos = (before + pre + x).length; t.focus(); t.setSelectionRange(pos, pos); caret = [pos, pos]; fit();
   };
   const newCat = () => {
     const d = mdl(`<b class="mdl-t">قسم جديد</b><label class="fld"><span>اسم القسم</span><input id="nc-n" autocomplete="off" placeholder="مثال: مخارج الحروف"></label><div class="mdl-acts"><button type="button" class="btn primary" id="nc-go">إضافة</button><span class="sp"></span><button type="button" class="btn ghost" data-x>إلغاء</button></div>`);
