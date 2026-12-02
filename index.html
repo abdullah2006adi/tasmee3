@@ -1751,9 +1751,7 @@ function wordHist(sh, a, f, t) {
 function marksHtml(r, a, marking) {
   const old = oldErrs(r, a).map((x, i) => `<div class="mark" data-old="${i}"><span class="mw free">خطأ</span><div class="mx" contenteditable="true" role="textbox" spellcheck="false" aria-label="خطأ النطق">${xHtml(x)}</div><em>−1</em><button type="button" class="mdel" aria-label="حذف الخطأ">✕</button></div>`);
   const ms = marksOf(r, a).map((m, i) => { const h = wordHist(cur(), a, m.f, m.t); return `<div class="mark" data-m="${i}">${h.n ? `<button type="button" class="mvar" data-m="${i}" title="عدد الطلاب الذين أخطؤوا في هذه الكلمة من قبل · اضغط لرؤية طريقة نطقهم">${h.n}</button>` : ''}<span class="mw" title="${esc(m.w)}">${esc(m.w)}</span><div class="mx" contenteditable="true" role="textbox" spellcheck="false" data-ph="كيف قرأها الطالب؟ ظلّل الحرف الخطأ بالماوس ليتلوّن بالأحمر" aria-label="ما قرأه الطالب">${xHtml(m.x)}</div><em>−${mLen(m)}</em><button type="button" class="mdel" aria-label="حذف الخطأ">✕</button></div>`; });
-  const hint = marking === 'note' ? '<p class="mark-hint nt">وضع «ملاحظة»: اضغط على الكلمة أو اسحب على أكثر من كلمة، فتُضاف نقطة باسمها إلى ملاحظات الطالب. لا تُنقص من الدرجة، وتجدها جاهزة في زر «ملاحظات» لتكمل كتابتها. اضغط الزر مرةً أخرى للخروج.</p>'
-    : marking === 'rev' ? '<p class="mark-hint rv">وضع «يراجَع»: اضغط على الكلمة التي يحتاج الطالب إلى مراجعتها، أو اسحب على أكثر من كلمة. لا تُنقص من الدرجة، ولا تظهر في التقرير، وتجدها في النتائج ← الطلاب الذين يراجَعون. اضغط الزر مرةً أخرى لوضع «ملاحظة».</p>'
-    : marking ? '' : '';
+  const hint = '';
   const rv = rvOf(r, a), words = wordsOf(cur(), a);
   const rvRow = rv.length ? `<div class="mark rvm"><span class="mw free">يراجَع</span><span class="rvl">${rv.map(i => esc(words[i] || '')).join('، ')}</span><button type="button" class="mdel rvdel" aria-label="حذف كلمات المراجعة">✕</button></div>` : '';
   return hint + old.concat(ms).join('') + rvRow;
