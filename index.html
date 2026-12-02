@@ -254,6 +254,18 @@ body.rsz-drag{cursor:col-resize;-webkit-user-select:none;user-select:none}
 .stu-tools input[type=date]::-webkit-date-and-time-value{text-align:right}
 .stu-tools input[type=tel]{text-align:left;direction:ltr;letter-spacing:.02em}
 .stu-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (min-width:901px){
+  .stu-tools{grid-template-columns:minmax(118px,170px) minmax(0,1fr)}
+  .stu-acts{flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  .stu-acts .btn{white-space:nowrap}
+}
+@media (min-width:901px) and (max-width:1400px){
+  .stu-tools{padding:12px;gap:10px}
+  .stu-tools input[type=date]{padding-inline:8px;font-size:.92rem}
+  .stu-acts .btn{padding-inline:10px;font-size:.88rem;gap:5px}
+  .stu-tools{grid-template-columns:minmax(108px,150px) minmax(0,1fr)}
+  .stu-acts .btn svg{width:17px;height:17px}
+}
 .stu-acts .btn{min-height:46px}
 .btn.sent{background:var(--surface);border:1.5px dashed var(--line-2);color:var(--muted);gap:6px}
 .btn.sent b{font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -350,6 +362,34 @@ kbd{font-family:inherit;font-size:.8rem;border:1px solid var(--line-2);border-bo
 .mark .mx:empty::before{content:attr(data-ph);color:var(--muted);font-size:.85rem;pointer-events:none}
 .mx .xr,.rp-tb .xr{color:#D92D20;font-weight:800;background:rgba(217,45,32,.10);border-radius:4px}
 :root[data-mode="dark"] .mx .xr{color:#FF8A7A;background:rgba(255,138,122,.14)}
+.ebtn.nt[aria-pressed="true"]{background:#2F6FB5;border-color:#245A94;color:#fff;box-shadow:0 8px 18px -10px #1F4E86}
+.ayah .w.ntw{text-decoration:underline dotted #2F6FB5;text-decoration-thickness:3px;text-underline-offset:9px}
+.mark{position:relative}
+.mvar{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:999px;border:1.5px solid #E0A21B;background:#FFF4DC;color:#8A5200;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.mvar:hover{background:#FFE7B0}
+.mvlist{position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:20;min-width:240px;max-width:min(460px,90vw);max-height:300px;overflow:auto;display:grid;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.mvlist > b{font-size:.85rem;color:var(--muted);font-weight:700;padding:2px 4px 6px}
+.mvlist > small{color:var(--muted);padding:4px}
+.mvopt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:1.05rem;cursor:pointer}
+.mvopt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.mvopt small{color:var(--muted);font-size:.8rem}
+.mvopt .xr{color:#D92D20;font-weight:800}
+:root[data-mode="dark"] .mvar{background:rgba(229,154,18,.14);color:#F6C56B}
+.btn.rec{background:linear-gradient(180deg,#FFF6F6,#FBE3E3);border:1.5px solid #E2A4A4;color:#9B2C2C;box-shadow:inset 0 1px 0 #fff,0 3px 0 #EBC0C0}
+.btn.rec svg{width:18px;height:18px}
+:root[data-mode="dark"] .btn.rec{background:linear-gradient(180deg,#2A1717,#1E1010);border-color:#7A3A3A;color:#F3B0B0;box-shadow:0 3px 0 #4A2222}
+.aud-bar{position:sticky;z-index:4;display:flex;align-items:center;gap:10px;margin:-6px 0 12px;padding:8px 12px;background:var(--surface);border:1px solid var(--line-2);border-radius:0 0 16px 16px;box-shadow:0 10px 20px -16px rgba(0,0,0,.45)}
+.aud-bar[hidden]{display:none}
+.aud-n{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;color:var(--muted);font-weight:700}
+.aud-slot{flex:1;min-width:0;display:flex}
+.aud-slot audio{width:100%;height:40px}
+.aud-pv{border:1.5px solid #8FB1DA;color:#1F4E86;background:var(--surface);white-space:nowrap}
+.aud-pv.on{background:#2F6FB5;border-color:#245A94;color:#fff}
+.ayah .w.bad.tt::after{content:"▸";font-size:.5em;vertical-align:super;color:#2F6FB5;margin-inline-start:2px}
+body.aud-prev #ayat .w.bad{cursor:pointer;outline:2px solid #2F6FB5;outline-offset:2px}
+@media (max-width:760px){ .aud-bar{flex-wrap:wrap} .aud-n{display:none} }
+.mark-hint.nt{color:#1F4E86;background:#EEF5FE;border-color:#B5CDEA}
+:root[data-mode="dark"] .mark-hint.nt{background:rgba(47,111,181,.16);color:#A9CBF3;border-color:rgba(47,111,181,.5)}
 .ebtn.rev[aria-pressed="true"]{background:#E59A12;border-color:#C98208;color:#fff;box-shadow:0 8px 18px -10px #B26F00}
 .ayah .w.rvw{text-decoration:underline wavy #E59A12;text-decoration-thickness:2px;text-underline-offset:9px}
 .ayah.revmode .w{outline:1px dashed rgba(229,154,18,.55)}
@@ -423,6 +463,23 @@ table.res{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular
 .noerr:hover{border-color:var(--accent)}
 .btn.noerr[aria-pressed="true"]{background:#FFF1D6;border-color:#E59A12;color:#8A5200}
 :root[data-mode="dark"] .btn.noerr[aria-pressed="true"]{background:rgba(229,154,18,.16);color:#F6C56B}
+.mdl{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(8,22,18,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.mdl-box{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);padding:20px}
+.mdl-t{font-size:1.15rem;color:var(--ink)}
+.mdl-box > small{color:var(--muted);margin-top:-6px;line-height:1.7}
+.mdl-acts{display:flex;gap:10px;flex-wrap:wrap}
+.mdl-acts .sp{flex:1}
+.mdl-warn{margin:0;padding:12px 14px;border-radius:14px;background:#FFF1D6;border:1px solid #F0CE8A;color:#7A4A00;line-height:1.8}
+:root[data-mode="dark"] .mdl-warn{background:rgba(229,154,18,.14);color:#F6C56B;border-color:rgba(229,154,18,.45)}
+.cp-all{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.cp-all label,.cp-list label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.cp-all input,.cp-list input{width:18px;height:18px;accent-color:var(--accent)}
+.cp-all span{color:var(--muted);font-weight:400;font-size:.88rem}
+.cp-list{list-style:none;margin:0;padding:6px;display:grid;gap:4px;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--sunk)}
+.cp-list li label{padding:8px 10px;border-radius:10px}
+.cp-list li label:hover{background:var(--surface)}
+.cp-list b{min-width:56px}
+.cp-list span{color:var(--muted);font-size:.88rem}
 .noerr-note{margin:-10px 0 0;color:#8A5200;font-size:.86rem;justify-self:start}
 :root[data-mode="dark"] .noerr-note{color:#F6C56B}
 .modes button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 16px -10px var(--accent)}
@@ -580,7 +637,29 @@ table.res{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular
 #note-dlg .nd-acts{display:flex;gap:10px;flex-wrap:wrap}
 #note-dlg .nd-acts .btn{min-height:44px}
 #note-dlg .nd-acts .sp{flex:1}
-#note-dlg .nd-box{max-height:calc(100vh - 32px);overflow:auto}
+#note-dlg .nd-box{width:min(1860px,calc(100vw - 32px));height:calc(100vh - 32px);max-height:none;overflow:hidden;grid-template-rows:auto auto minmax(110px,22vh) auto minmax(0,1fr)}
+#note-dlg textarea{min-height:0;height:100%}
+#note-dlg .nd-lib{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+.nd-lh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.nd-cols{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;min-height:0;padding-bottom:6px;align-items:stretch}
+.nd-col{flex:0 0 clamp(230px,22vw,320px);display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;border:1px solid var(--line-2);border-radius:16px;background:var(--sunk);transition:border-color .15s,box-shadow .15s}
+.nd-col.over{border-color:var(--accent);box-shadow:var(--ring)}
+.nd-col header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.nd-col header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nd-col header span{font-size:.78rem;color:var(--muted);background:var(--surface);border-radius:999px;padding:1px 8px}
+.nd-col header input{width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;padding:7px 10px}
+.nd-search{flex-basis:clamp(250px,24vw,340px);background:color-mix(in srgb,var(--accent) 6%,var(--sunk));border-color:color-mix(in srgb,var(--accent) 35%,var(--line-2))}
+#note-dlg .nd-col ul{list-style:none;margin:0;padding:8px;display:grid;gap:6px;align-content:start;overflow:auto;min-height:0;max-height:none}
+.nd-col li[draggable]{cursor:grab}
+.nd-col li.dragging{opacity:.45}
+.nd-cdel{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:.9rem;padding:2px 4px}
+.nd-cdel:hover{color:#B42318}
+.nd-plus{flex:0 0 120px;display:grid;place-content:center;justify-items:center;gap:4px;border:2px dashed var(--line-2);border-radius:16px;background:transparent;color:var(--muted);cursor:pointer;font:inherit}
+.nd-ghost{position:fixed;z-index:90;transform:translate(-50%,-120%);max-width:260px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1.5px solid var(--accent);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);pointer-events:none;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#note-dlg li[data-t]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.nd-plus span{font-size:2rem;line-height:1;color:var(--accent)}
+.nd-plus:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){ #note-dlg .nd-box{grid-template-rows:auto auto 140px auto minmax(0,1fr)} .nd-col{flex-basis:78vw} }
 .nd-addlib{border-color:#8FB1DA;color:#1F4E86}
 :root[data-mode="dark"] .nd-addlib{color:#A9CBF3;border-color:#3D6597}
 .nd-lib{display:grid;gap:4px;border-top:1px dashed var(--line-2);padding-top:12px}
@@ -691,7 +770,8 @@ table.res{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular
 .rp-tb td{padding:9px 8px;text-align:center;vertical-align:middle;border-top:1px solid #EFE9DC;font-size:0.875rem;font-weight:600;color:#2E3F3A;background:#FFFFFF}
 .rp-tb tr:nth-child(even) td{background:#FBF8F1}
 .rp-tb td.qw,.rp-tb td.sw{font-family:"Amiri Quran","Amiri",serif;font-weight:400;font-size:1.25rem;line-height:1.9;padding-top:6px;padding-bottom:12px;color:#14302A}
-.rp-tb td.sw{color:#B5382A}
+.rp-tb td.sw{color:#14302A}
+.rp-tb .xr{color:#C0281A;font-weight:700;background:none}
 .rp-tb td.nt{font-size:0.8125rem;color:#B5382A}
 .rp-tb td.mu{color:#A3AEAA}
 .rp-num,.rp-dd{direction:ltr;unicode-bidi:isolate}
@@ -1298,10 +1378,12 @@ function rRecite() {
           <div class="stu-tools">
             <label class="fld f-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>تاريخ التقييم</span><input id="r-sdate" type="date" value="${r.date || today()}"></label>
             <div class="stu-acts">
+            <button class="btn rec" id="r-rec" title="ارفع تسجيل تسميع الطالب لتربط كل خطأ بوقته في التسجيل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg> تسجيل</button><input type="file" id="r-recf" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.ogg,.opus,.amr,.3gp" hidden>
             <button class="btn note${r.note ? ' has' : ''}" id="r-note" title="${r.note ? esc(r.note) : 'ملاحظات تُرفق في التقرير ورسالة الواتساب'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg> ملاحظات</button><button class="btn pdf" id="r-pdf" title="تقرير تفصيلي عن تسميع الطالب">${PDF_ICON} تقرير PDF</button><button class="btn wa" id="r-wa">${WA_ICON} إرسال للواتساب</button>${sentBtn(sh, S.ui.student)}</div>
           </div>
         </div>
         <div class="sbar" id="sbar">${barHtml(st, calc(sh, st.id))}</div>
+        <div class="aud-bar" id="aud-bar" hidden></div>
         <div class="tools">
           <span class="legend"><span><i style="background:#1E9A55"></i>ضغطة: 2 بلا تذكير</span><span><i style="background:#2766D6"></i>ضغطتان: 1 مع تذكير</span><span><i style="background:#C93A25"></i>ثلاث: 0 لم يسمع</span><span><i style="background:var(--surface);border:1px solid var(--line-2)"></i>أربع: بلا درجة</span></span><span class="keys"><span><kbd>2</kbd> <kbd>1</kbd> <kbd>0</kbd> الدرجة ثم الآية التالية</span><span><kbd>Enter</kbd> خطأ النطق</span><span><kbd>↓</kbd> <kbd>↑</kbd> تنقّل</span></span>
           <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="undo" disabled title="تراجع (Ctrl+Z)">↶ تراجع</button><button class="btn sm ghost" id="all2">الدرجة ٢ لكل الآيات</button><button class="btn sm ghost" id="all1">الدرجة ١ لكل الآيات</button><button class="btn sm ghost toggle" id="absent" aria-pressed="${!!r.absent}">لم يحفظ</button><button class="btn sm danger" id="clr" data-msg="مسح تسميعه؟">مسح التسميع</button></span>
@@ -1345,6 +1427,9 @@ function rRecite() {
   $('#r-wa').addEventListener('click', () => { const st = cls(sh.classId).students.find(x => x.id === S.ui.student); sendWA(st, sheetReport(sh, st)); });
   $('#r-pdf').addEventListener('click', () => reportPDF(sh, S.ui.student));
   $('#r-note').addEventListener('click', openNote);
+  $('#r-rec').addEventListener('click', () => $('#r-recf').click());
+  $('#r-recf').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) audLoad(f, true); e.target.value = ''; });
+  audAttach();
   $('#absent').addEventListener('click', e => {
     const r = rec(); r.absent = !r.absent;
     if (r.absent && !r.date) r.date = $('#r-sdate').value || today();
@@ -1372,7 +1457,15 @@ function bindStudentPick(sh) {
 }
 /* البحث عن طالب بجزء من اسمه: يتجاهل التشكيل والهمزات والتاء المربوطة والألف المقصورة */
 const normAr = t => String(t || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[٠-٩]/g, d => AR.indexOf(d)).toLowerCase().replace(/\s+/g, ' ').trim();
+/* لوحة المفاتيح الإنجليزية ← العربية: إذا كُتب الاسم دون تغيير لغة الكيبورد */
+const KB = { q: 'ض', w: 'ص', e: 'ث', r: 'ق', t: 'ف', y: 'غ', u: 'ع', i: 'ه', o: 'خ', p: 'ح', '[': 'ج', ']': 'د', a: 'ش', s: 'س', d: 'ي', f: 'ب', g: 'ل', h: 'ا', j: 'ت', k: 'ن', l: 'م', ';': 'ك', "'": 'ط', z: 'ئ', x: 'ء', c: 'ؤ', v: 'ر', b: 'لا', n: 'ى', m: 'ة', ',': 'و', '.': 'ز', '/': 'ظ', '`': 'ذ',
+  Q: 'َ', W: 'ً', E: 'ُ', R: 'ٌ', T: 'لإ', Y: 'إ', U: '‘', I: '÷', O: '×', P: '؛', A: 'ِ', S: 'ٍ', D: ']', F: '[', G: 'لأ', H: 'أ', J: 'ـ', K: '،', L: '/', Z: '~', X: 'ْ', C: '}', V: '{', B: 'لآ', N: 'آ', M: '’', '<': ',', '>': '.', '?': '؟' };
+const kbAr = t => [...String(t)].map(c => KB[c] != null ? KB[c] : c).join('');
 function stuMatch(q) {
+  if (/[a-z]/i.test(q)) { const a = stuMatch0(q), b = stuMatch0(kbAr(q)) || []; if (!a) return b; const seen = new Set(a.map(x => x.s.id)); return a.concat(b.filter(x => !seen.has(x.s.id))); }
+  return stuMatch0(q);
+}
+function stuMatch0(q) {
   const w = normAr(q).split(' ').filter(Boolean);
   if (!w.length) return null;
   const curC = cur() ? cur().classId : S.ui.lastClass, out = [];
@@ -1463,12 +1556,29 @@ function openNote() {
   m.innerHTML = `<div class="nd-box" role="dialog" aria-label="ملاحظات"><b>ملاحظات عن ${esc(st.name)}</b><small>تُرفق في تقرير PDF ورسالة الواتساب</small>
     <textarea id="nd-t" placeholder="اكتب ملاحظتك هنا…">${esc(old)}</textarea>
     <div class="nd-acts"><button type="button" class="btn primary" data-a="save">حفظ</button><button type="button" class="btn ghost nd-addlib" data-a="lib" title="ظلّل جزءاً من الرسالة ثم اضغط لإضافته إلى الرسائل الجاهزة">＋ إضافة للمكتبة</button>${old ? '<button type="button" class="btn danger" data-a="del">حذف الملاحظة</button>' : ''}<span class="sp"></span><button type="button" class="btn ghost" data-a="x">إلغاء</button></div>
-    <div class="nd-lib"><b>رسائل جاهزة</b><small>اضغط الرسالة لتُكتب مكان مؤشر الكتابة</small><ul id="nd-lib"></ul></div></div>`;
+    <div class="nd-lib"><div class="nd-lh"><b>نماذج جاهزة</b><small>اضغط العبارة لتُكتب مكان مؤشر الكتابة · اسحبها إلى قسم لتصنيفها</small></div><div class="nd-cols" id="nd-lib"></div></div></div>`;
   document.body.appendChild(m);
   const t = $('#nd-t', m); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
   /* مكتبة الرسائل الجاهزة: تُحفظ مع إعدادات الواتساب فتتزامن بين الأجهزة */
   const lib = () => (S.wa && Array.isArray(S.wa.notes) ? S.wa.notes : []);
-  const drawLib = () => { const L = lib(); $('#nd-lib', m).innerHTML = L.length ? L.map((x, i) => `<li><button type="button" class="nd-use" data-i="${i}">${esc(x)}</button><button type="button" class="nd-rm" data-i="${i}" aria-label="حذف من المكتبة" title="حذف من المكتبة">✕</button></li>`).join('') : '<li class="nd-empty">لا توجد رسائل بعد. ظلّل جزءاً من الملاحظة ثم اضغط «إضافة للمكتبة».</li>'; };
+  const cats = () => (S.wa && Array.isArray(S.wa.cats) ? S.wa.cats : []);
+  const catOf = x => (S.wa && S.wa.ncat && S.wa.ncat[x]) || '';
+  const waEdit = () => { S.wa = S.wa || {}; S.wa.notes = lib().slice(); S.wa.cats = cats().slice(); S.wa.ncat = Object.assign({}, S.wa.ncat || {}); };
+  let q = '';
+  /* كل الملاحظات المحفوظة في الموقع: عبارات المكتبة وملاحظات الطلاب في كل الكشوف */
+  const allNotes = () => { const set = new Set(lib()); S.sheets.forEach(x => Object.values(x.recs || {}).forEach(r => String(r.note || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(l => set.add(l)))); return [...set]; };
+  const item = (x, rm) => `<li draggable="true" data-t="${esc(x)}"><button type="button" class="nd-use" data-t="${esc(x)}">${esc(x)}</button>${rm ? `<button type="button" class="nd-rm" data-t="${esc(x)}" aria-label="حذف من المكتبة" title="حذف من المكتبة">✕</button>` : ''}</li>`;
+  const drawLib = () => {
+    const L = lib(), C = cats(), qq = normAr(q);
+    const hits = qq ? allNotes().filter(x => normAr(x).includes(qq)).slice(0, 80) : [];
+    const col = (id, name, list, del) => `<section class="nd-col" data-cat="${id}"><header><b>${esc(name)}</b><span>${list.length}</span>${del ? `<button type="button" class="nd-cdel" data-cat="${id}" title="حذف القسم (تعود عباراته إلى غير المصنّفة)">✕</button>` : ''}</header><ul>${list.map(x => item(x, true)).join('') || '<li class="nd-empty">اسحب العبارات إلى هنا</li>'}</ul></section>`;
+    $('#nd-lib', m).innerHTML =
+      `<section class="nd-col nd-search"><header><input type="search" id="nd-q" placeholder="ابحث في كل الملاحظات…" value="${esc(q)}" autocomplete="off"></header><ul>${qq ? (hits.map(x => item(x, false)).join('') || '<li class="nd-empty">لا نتائج</li>') : '<li class="nd-empty">اكتب كلمة للبحث في كل الملاحظات المحفوظة في الموقع</li>'}</ul></section>`
+      + col('', 'غير مصنّفة', L.filter(x => !catOf(x) || !C.some(c => c.id === catOf(x))), false)
+      + C.map(c => col(c.id, c.n, L.filter(x => catOf(x) === c.id), true)).join('')
+      + `<button type="button" class="nd-plus" id="nd-plus" title="قسم جديد"><span>＋</span><small>قسم جديد</small></button>`;
+    const qi = $('#nd-q', m); qi.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; drawLib(); const n = $('#nd-q', m); n.focus(); n.setSelectionRange(pos, pos); });
+  };
   drawLib();
   let caret = [t.value.length, t.value.length];
   const keep = () => { caret = [t.selectionStart, t.selectionEnd]; };
@@ -1477,21 +1587,51 @@ function openNote() {
   const addLib = () => {
     let piece = t.value.slice(caret[0], caret[1]).trim(); if (!piece) piece = t.value.trim();
     if (!piece) { toast('اكتب الرسالة أو ظلّل جزءاً منها أولاً', true); return; }
-    S.wa = S.wa || {}; S.wa.notes = lib().slice();
-    if (S.wa.notes.includes(piece)) { toast('هذه الرسالة موجودة في المكتبة'); return; }
+    waEdit();
+    if (S.wa.notes.includes(piece)) { toast('هذه العبارة موجودة في المكتبة'); return; }
     S.wa.notes.push(piece); save(); drawLib(); toast('أُضيفت إلى المكتبة');
   };
-  const useLib = i => {
-    const x = lib()[i]; if (x == null) return;
+  const useTxt = x => {
+    if (x == null) return;
     const [a0, a1] = caret, before = t.value.slice(0, a0), after = t.value.slice(a1);
     const pre = before && !/\s$/.test(before) ? ' ' : '', post = after && !/^\s/.test(after) ? ' ' : '';
     t.value = before + pre + x + post + after;
     const pos = (before + pre + x).length; t.focus(); t.setSelectionRange(pos, pos); caret = [pos, pos];
   };
+  const newCat = () => {
+    const d = mdl(`<b class="mdl-t">قسم جديد</b><label class="fld"><span>اسم القسم</span><input id="nc-n" autocomplete="off" placeholder="مثال: مخارج الحروف"></label><div class="mdl-acts"><button type="button" class="btn primary" id="nc-go">إضافة</button><span class="sp"></span><button type="button" class="btn ghost" data-x>إلغاء</button></div>`);
+    d.style.zIndex = 70; const inp = $('#nc-n', d); inp.focus();
+    const go = () => { const n = inp.value.trim(); if (!n) { inp.focus(); return; } waEdit(); S.wa.cats.push({ id: 'k' + Date.now().toString(36), n }); save(); d.remove(); drawLib(); const cs = $('#nd-lib', m); cs.scrollLeft = -cs.scrollWidth; };
+    $('#nc-go', d).addEventListener('click', go); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  };
   $('#nd-lib', m).addEventListener('click', e => {
-    const u = e.target.closest('.nd-use'), r = e.target.closest('.nd-rm');
-    if (u) useLib(+u.dataset.i);
-    else if (r) { S.wa.notes = lib().filter((_, i) => i !== +r.dataset.i); save(); drawLib(); }
+    const u = e.target.closest('.nd-use'), r = e.target.closest('.nd-rm'), cd = e.target.closest('.nd-cdel');
+    if (u) useTxt(u.dataset.t);
+    else if (r) { waEdit(); S.wa.notes = S.wa.notes.filter(x => x !== r.dataset.t); delete S.wa.ncat[r.dataset.t]; save(); drawLib(); }
+    else if (cd) { waEdit(); S.wa.cats = S.wa.cats.filter(c => c.id !== cd.dataset.cat); Object.keys(S.wa.ncat).forEach(k => { if (S.wa.ncat[k] === cd.dataset.cat) delete S.wa.ncat[k]; }); save(); drawLib(); }
+    else if (e.target.closest('#nd-plus')) newCat();
+  });
+  /* سحب العبارة إلى قسم */
+  let dragT = null;
+  $('#nd-lib', m).addEventListener('dragstart', e => { const li = e.target.closest('li[data-t]'); if (!li) return; dragT = li.dataset.t; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', dragT); } catch (x) {} li.classList.add('dragging'); });
+  $('#nd-lib', m).addEventListener('dragend', () => { dragT = null; $$('.nd-col.over,.dragging', m).forEach(x => x.classList.remove('over', 'dragging')); });
+  $('#nd-lib', m).addEventListener('dragover', e => { const c = e.target.closest('.nd-col:not(.nd-search)'); if (!c || dragT == null) return; e.preventDefault(); $$('.nd-col.over', m).forEach(x => x !== c && x.classList.remove('over')); c.classList.add('over'); });
+  /* سحب باللمس (آيباد وآيفون): ضغطة مطوّلة على العبارة ثم اسحبها إلى القسم */
+  { let tp = null, ghost = null;
+    const toCol = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.nd-col:not(.nd-search)'); };
+    $('#nd-lib', m).addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const li = e.target.closest('li[data-t]'); if (!li) return;
+      tp = { li, x: e.clientX, y: e.clientY, on: false, id: e.pointerId, timer: setTimeout(() => { if (!tp) return; tp.on = true; li.classList.add('dragging'); ghost = document.createElement('div'); ghost.className = 'nd-ghost'; ghost.textContent = li.dataset.t; document.body.appendChild(ghost); ghost.style.left = tp.x + 'px'; ghost.style.top = tp.y + 'px'; }, 380) }; });
+    m.addEventListener('pointermove', e => { if (!tp) return; if (!tp.on) { if (Math.hypot(e.clientX - tp.x, e.clientY - tp.y) > 10) { clearTimeout(tp.timer); tp = null; } return; } e.preventDefault(); ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; const c = toCol(e.clientX, e.clientY); $$('.nd-col.over', m).forEach(x => x !== c && x.classList.remove('over')); if (c) c.classList.add('over'); }, { passive: false });
+    const done = e => { if (!tp) return; clearTimeout(tp.timer); const t0 = tp; tp = null; if (ghost) { ghost.remove(); ghost = null; } $$('.nd-col.over,.dragging', m).forEach(x => x.classList.remove('over', 'dragging')); if (!t0.on) return; const c = toCol(e.clientX, e.clientY); if (!c) return;
+      waEdit(); const tx = t0.li.dataset.t; if (!S.wa.notes.includes(tx)) S.wa.notes.push(tx); if (c.dataset.cat) S.wa.ncat[tx] = c.dataset.cat; else delete S.wa.ncat[tx]; save(); drawLib(); };
+    m.addEventListener('pointerup', done); m.addEventListener('pointercancel', e => { if (tp && tp.on) done(e); else if (tp) { clearTimeout(tp.timer); tp = null; } });
+    $('#nd-lib', m).addEventListener('contextmenu', e => { if (e.target.closest('li[data-t]')) e.preventDefault(); });
+  }
+  $('#nd-lib', m).addEventListener('drop', e => {
+    const c = e.target.closest('.nd-col:not(.nd-search)'); if (!c || dragT == null) return; e.preventDefault();
+    waEdit(); if (!S.wa.notes.includes(dragT)) S.wa.notes.push(dragT);
+    if (c.dataset.cat) S.wa.ncat[dragT] = c.dataset.cat; else delete S.wa.ncat[dragT];
+    dragT = null; save(); drawLib();
   });
   const put = v => {
     const r = rec(), nv = v.trim();
@@ -1527,14 +1667,24 @@ const doneTxt = (sh, studs) => { let d = 0, ab = 0; studs.forEach(s => { const k
 
 const ICON_ERR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 function wordsHtml(sh, r, a) {
-  const bad = new Set(); marksOf(r, a).forEach(m => { for (let i = m.f; i <= m.t; i++) bad.add(i); });
-  const rv = new Set(rvOf(r, a));
-  return wordsOf(sh, a).map((w, i) => `<span class="w${bad.has(i) ? ' bad' : ''}${rv.has(i) ? ' rvw' : ''}" data-i="${i}">${esc(w)}</span>`).join(' ');
+  const bad = new Set(), tt = new Set(); marksOf(r, a).forEach(m => { for (let i = m.f; i <= m.t; i++) { bad.add(i); if (m.t0 != null) tt.add(i); } });
+  const rv = new Set(rvOf(r, a)), nw = new Set(r.nw && Array.isArray(r.nw[a]) ? r.nw[a] : []);
+  return wordsOf(sh, a).map((w, i) => `<span class="w${bad.has(i) ? ' bad' : ''}${rv.has(i) ? ' rvw' : ''}${nw.has(i) ? ' ntw' : ''}${tt.has(i) ? ' tt' : ''}" data-i="${i}">${esc(w)}</span>`).join(' ');
+}
+/* أخطاء الطلاب السابقة في الكلمة نفسها (السورة والآية وموضع الكلمة نفسها) */
+function wordHist(sh, a, f, t) {
+  let n = 0; const vs = new Map();
+  S.sheets.forEach(x => { if (x.surah !== sh.surah) return; Object.keys(x.recs || {}).forEach(sid => {
+    if (x.id === sh.id && sid === S.ui.student) return;
+    marksOf(x.recs[sid], a).forEach(m => { if (m.f !== f || m.t !== t) return; n++; const k = String(m.x || '').trim(); if (xPlain(k).trim()) vs.set(k, (vs.get(k) || 0) + 1); });
+  }); });
+  return { n, vs: [...vs.entries()].sort((p, q) => q[1] - p[1]) };
 }
 function marksHtml(r, a, marking) {
   const old = oldErrs(r, a).map((x, i) => `<div class="mark" data-old="${i}"><span class="mw free">خطأ</span><div class="mx" contenteditable="true" role="textbox" spellcheck="false" aria-label="خطأ النطق">${xHtml(x)}</div><em>−1</em><button type="button" class="mdel" aria-label="حذف الخطأ">✕</button></div>`);
-  const ms = marksOf(r, a).map((m, i) => `<div class="mark" data-m="${i}"><span class="mw" title="${esc(m.w)}">${esc(m.w)}</span><div class="mx" contenteditable="true" role="textbox" spellcheck="false" data-ph="كيف قرأها الطالب؟ ظلّل الحرف الخطأ بالماوس ليتلوّن بالأحمر" aria-label="ما قرأه الطالب">${xHtml(m.x)}</div><em>−${mLen(m)}</em><button type="button" class="mdel" aria-label="حذف الخطأ">✕</button></div>`);
-  const hint = marking === 'rev' ? '<p class="mark-hint rv">وضع «يراجَع»: اضغط على الكلمة التي يحتاج الطالب إلى مراجعتها، أو اسحب على أكثر من كلمة. لا تُنقص من الدرجة، ولا تظهر في التقرير، وتجدها في النتائج ← الطلاب الذين يراجَعون. اضغط الزر مرةً أخرى للخروج.</p>'
+  const ms = marksOf(r, a).map((m, i) => { const h = wordHist(cur(), a, m.f, m.t); return `<div class="mark" data-m="${i}">${h.n ? `<button type="button" class="mvar" data-m="${i}" title="عدد الطلاب الذين أخطؤوا في هذه الكلمة من قبل · اضغط لرؤية طريقة نطقهم">${h.n}</button>` : ''}<span class="mw" title="${esc(m.w)}">${esc(m.w)}</span><div class="mx" contenteditable="true" role="textbox" spellcheck="false" data-ph="كيف قرأها الطالب؟ ظلّل الحرف الخطأ بالماوس ليتلوّن بالأحمر" aria-label="ما قرأه الطالب">${xHtml(m.x)}</div><em>−${mLen(m)}</em><button type="button" class="mdel" aria-label="حذف الخطأ">✕</button></div>`; });
+  const hint = marking === 'note' ? '<p class="mark-hint nt">وضع «ملاحظة»: اضغط على الكلمة أو اسحب على أكثر من كلمة، فتُضاف نقطة باسمها إلى ملاحظات الطالب. لا تُنقص من الدرجة، وتجدها جاهزة في زر «ملاحظات» لتكمل كتابتها. اضغط الزر مرةً أخرى للخروج.</p>'
+    : marking === 'rev' ? '<p class="mark-hint rv">وضع «يراجَع»: اضغط على الكلمة التي يحتاج الطالب إلى مراجعتها، أو اسحب على أكثر من كلمة. لا تُنقص من الدرجة، ولا تظهر في التقرير، وتجدها في النتائج ← الطلاب الذين يراجَعون. اضغط الزر مرةً أخرى لوضع «ملاحظة».</p>'
     : marking ? '<p class="mark-hint">اضغط على الكلمة التي أخطأ فيها الطالب، أو اسحب إصبعك على أكثر من كلمة، ثم اكتب كيف قرأها، وظلّل الحرف الخطأ بالماوس ليتلوّن بالأحمر. كل كلمة تُنقص درجة. اضغط الزر مرةً أخرى لوضع «يراجَع».</p>' : '';
   const rv = rvOf(r, a), words = wordsOf(cur(), a);
   const rvRow = rv.length ? `<div class="mark rvm"><span class="mw free">يراجَع</span><span class="rvl">${rv.map(i => esc(words[i] || '')).join('، ')}</span><button type="button" class="mdel rvdel" aria-label="حذف كلمات المراجعة">✕</button></div>` : '';
@@ -1544,10 +1694,10 @@ function marksHtml(r, a, marking) {
 let MK = null;
 function ayahRow(sh, r, a, marking) {
   const v = r.s[a], n = errCount(r, a);
-  return `<li class="ayah${marking ? ' marking' : ''}${marking === 'rev' ? ' revmode' : ''}" data-a="${a}">
+  return `<li class="ayah${marking ? ' marking' : ''}${marking === 'rev' ? ' revmode' : ''}${marking === 'note' ? ' notemode' : ''}" data-a="${a}">
     <div class="anum-box" aria-hidden="true"><small>آية</small><b>${ar(a)}</b></div>
     <button type="button" class="abtn"${v != null ? ` data-v="${v}"` : ''} aria-label="الآية ${a}"><span class="aval"></span>${wordsHtml(sh, r, a)}</button>
-    <button type="button" class="ebtn${marking === 'rev' ? ' rev' : ''}" aria-pressed="${!!marking}" aria-label="خطأ النطق في الآية ${a}">${ICON_ERR}<span>${marking === 'rev' ? 'يراجَع' : 'خطأ النطق'}</span><em>${n ? '−' + n : ''}</em></button>
+    <button type="button" class="ebtn${marking === 'rev' ? ' rev' : ''}${marking === 'note' ? ' nt' : ''}" aria-pressed="${!!marking}" aria-label="خطأ النطق في الآية ${a}">${ICON_ERR}<span>${marking === 'note' ? 'ملاحظة' : marking === 'rev' ? 'يراجَع' : 'خطأ النطق'}</span><em>${n ? '−' + n : ''}</em></button>
     <div class="marks">${marksHtml(r, a, marking)}</div>
   </li>`;
 }
@@ -1602,8 +1752,11 @@ function addMark(a, f, t) {
     if (out.length) r.w[a] = out; else delete r.w[a];
     stamp(); changed(); redraw(a, 'err'); return;
   }
-  list = list.filter(m => { const ov = m.f <= t && f <= m.t; if (ov) { f = Math.min(f, m.f); t = Math.max(t, m.t); x = x || m.x || ''; } return !ov; });
-  list.push({ f, t, w: words.slice(f, t + 1).join(' '), x });
+  let t0 = null;
+  list = list.filter(m => { const ov = m.f <= t && f <= m.t; if (ov) { f = Math.min(f, m.f); t = Math.max(t, m.t); x = x || m.x || ''; if (m.t0 != null && t0 == null) t0 = m.t0; } return !ov; });
+  const nm = { f, t, w: words.slice(f, t + 1).join(' '), x };
+  const at = audNow(); if (at != null) nm.t0 = at; else if (t0 != null) nm.t0 = t0;
+  list.push(nm);
   list.sort((p, q) => p.f - q.f);
   r.w[a] = list; stamp(); changed();
   redraw(a, 'err', list.findIndex(m => m.f === f));
@@ -1612,7 +1765,7 @@ function delMark(a, row) {
   const r = rec();
   if (row.dataset.old != null) { r.e[a].splice(+row.dataset.old, 1); if (!oldErrs(r, a).length) delete r.e[a]; }
   else { r.w[a].splice(+row.dataset.m, 1); if (!r.w[a].length) delete r.w[a]; }
-  changed(); redraw(a, liOf(a).classList.contains('revmode') ? 'rev' : liOf(a).classList.contains('marking') ? 'err' : false);
+  changed(); redraw(a, liOf(a).classList.contains('notemode') ? 'note' : liOf(a).classList.contains('revmode') ? 'rev' : liOf(a).classList.contains('marking') ? 'err' : false);
 }
 /* سجل تظليل الأحمر لكل خانة: Ctrl+Z داخل الخانة يتراجع عن التظليل فقط ولا يمسح المكتوب */
 const RU = new WeakMap();
@@ -1652,6 +1805,74 @@ function editMark(a, inp) {
   else r.w[a][+row.dataset.m].x = v;
   save();
 }
+/* ---------- تسجيل التسميع: يُحفظ على هذا الجهاز فقط، ويُربط كل خطأ بالثانية التي قبل تعيينه بثلاث ثوانٍ ---------- */
+const AU = { el: null, key: '', url: '', name: '', prev: false };
+const audKey = () => (cur() ? cur().id : '') + '|' + (S.ui.student || '');
+const audDB = () => new Promise((ok, no) => { try { const q = indexedDB.open('tasmee3-audio', 1); q.onupgradeneeded = () => q.result.createObjectStore('a'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); } catch (e) { no(e); } });
+const audPut = (k, v) => audDB().then(db => new Promise(ok => { const tx = db.transaction('a', 'readwrite'); if (v) tx.objectStore('a').put(v, k); else tx.objectStore('a').delete(k); tx.oncomplete = () => ok(); tx.onerror = () => ok(); })).catch(() => {});
+const audGet = k => audDB().then(db => new Promise(ok => { const q = db.transaction('a').objectStore('a').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); })).catch(() => null);
+function audNow() { return AU.el && AU.key === audKey() && AU.el.currentTime > 0 ? Math.max(0, Math.round((AU.el.currentTime - 3) * 10) / 10) : null; }
+function audLoad(file, store) {
+  if (!AU.el) { AU.el = document.createElement('audio'); AU.el.controls = true; AU.el.preload = 'auto'; }
+  if (AU.url) URL.revokeObjectURL(AU.url);
+  AU.url = URL.createObjectURL(file); AU.el.src = AU.url; AU.key = audKey(); AU.name = file.name || 'تسجيل'; AU.prev = false;
+  if (store) { audPut(AU.key, { blob: file, name: AU.name }); toast('رُفع التسجيل. شغّله، وكلما سمعت خطأً اضغط الكلمة في وضع «خطأ النطق»'); }
+  audAttach();
+}
+const fmtT = t => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+function audAttach() {
+  const bar = $('#aud-bar'); if (!bar) return;
+  const k = audKey();
+  if (!AU.el || AU.key !== k) {
+    if (AU.el && AU.key !== k) { AU.el.pause(); AU.prev = false; }
+    bar.hidden = true; document.body.classList.remove('aud-prev');
+    audGet(k).then(v => { if (v && v.blob && audKey() === k && (!AU.el || AU.key !== k)) { audLoad(v.blob, false); AU.name = v.name || 'تسجيل'; audAttach(); } });
+    return;
+  }
+  bar.hidden = false;
+  bar.innerHTML = `<span class="aud-n" title="${esc(AU.name)}">🎙️ ${esc(AU.name)}</span><span class="aud-slot"></span><button type="button" class="btn sm aud-pv${AU.prev ? ' on' : ''}" id="aud-pv" aria-pressed="${AU.prev}" title="فعّله ثم اضغط كلمة خطأ لتسمعها من التسجيل">▶ معاينة الخطأ</button><button type="button" class="btn sm ghost" id="aud-x" title="حذف التسجيل من هذا الجهاز">✕</button>`;
+  $('.aud-slot', bar).appendChild(AU.el);
+  document.body.classList.toggle('aud-prev', AU.prev);
+  $('#aud-pv', bar).addEventListener('click', () => { AU.prev = !AU.prev; audAttach(); toast(AU.prev ? 'اضغط الكلمة الخطأ لتسمعها من التسجيل' : 'أُغلقت المعاينة'); });
+  $('#aud-x', bar).addEventListener('click', e => arm(e.currentTarget, () => { audPut(AU.key, null); AU.el.pause(); AU.el.removeAttribute('src'); if (AU.url) URL.revokeObjectURL(AU.url); AU.url = ''; AU.key = ''; AU.prev = false; bar.hidden = true; document.body.classList.remove('aud-prev'); toast('حُذف التسجيل من هذا الجهاز'); }));
+  audTop();
+}
+function audTop() { const sb = $('#sbar'), bar = $('#aud-bar'); if (sb && bar) bar.style.top = 'calc(var(--hdr) + ' + sb.offsetHeight + 'px)'; }
+window.addEventListener('resize', audTop);
+/* معاينة الخطأ: الضغط على كلمة خطأ يشغّل التسجيل من وقتها */
+function audPreview(e) {
+  if (!AU.prev || !AU.el || AU.key !== audKey()) return false;
+  const w = e.target.closest && e.target.closest('#ayat .w.bad'); if (!w) return false;
+  const a = +w.closest('li').dataset.a, i = +w.dataset.i, m = marksOf(rec(), a).find(x => i >= x.f && i <= x.t);
+  e.preventDefault(); e.stopPropagation();
+  if (e.type !== 'click') return true;
+  if (!m || m.t0 == null) { toast('هذا الخطأ سُجّل قبل رفع التسجيل، فليس له وقت محفوظ', true); return true; }
+  AU.el.currentTime = m.t0; AU.el.play().catch(() => {}); toast('تشغيل من ' + fmtT(m.t0));
+  return true;
+}
+/* كلمات «ملاحظة»: تُضاف نقطة مستقلة إلى ملاحظات الطالب ولا تنقص الدرجة */
+const nwLine = (a, txt) => '• آية ' + a + ': «' + txt + '» ';
+function addNw(a, f, t) {
+  const r = rec(), cur0 = new Set(r.nw && Array.isArray(r.nw[a]) ? r.nw[a] : []), words = wordsOf(cur(), a);
+  let all = true; for (let i = f; i <= t; i++) if (!cur0.has(i)) { all = false; break; }
+  const txt = words.slice(f, t + 1).join(' ');
+  const lines = String(r.note || '').split('\n');
+  if (all) {
+    for (let i = f; i <= t; i++) cur0.delete(i);
+    const k = lines.findIndex(l => l.startsWith(nwLine(a, txt).trim()));
+    if (k >= 0) lines.splice(k, 1);
+  } else {
+    for (let i = f; i <= t; i++) cur0.add(i);
+    if (!lines.some(l => l.startsWith(nwLine(a, txt).trim()))) lines.push(nwLine(a, txt));
+  }
+  const note = lines.filter((l, i) => l.trim() || i < lines.length - 1).join('\n').replace(/^\n+/, '');
+  if (note.trim()) r.note = note; else delete r.note;
+  r.nw = r.nw || {};
+  if (cur0.size) r.nw[a] = [...cur0].sort((p, q) => p - q); else { delete r.nw[a]; if (!Object.keys(r.nw).length) delete r.nw; }
+  changed(); redraw(a, 'note');
+  const b = $('#r-note'); if (b) { b.classList.toggle('has', !!r.note); b.title = r.note || 'ملاحظات تُرفق في التقرير ورسالة الواتساب'; }
+  toast(all ? 'حُذفت من الملاحظات' : 'أُضيفت إلى الملاحظات: «' + txt + '»');
+}
 /* كلمات «يراجَع»: لا تنقص الدرجة ولا تظهر في التقرير */
 function addRv(a, f, t) {
   const r = rec(), set = new Set(rvOf(r, a));
@@ -1675,8 +1896,17 @@ function bindAyat(ay) {
   ay.addEventListener('click', e => {
     const li = e.target.closest('li.ayah'); if (!li) return;
     const a = +li.dataset.a;
-    if (e.target.closest('.ebtn')) { setMarking(a, li.classList.contains('revmode') ? false : li.classList.contains('marking') ? 'rev' : 'err'); return; }
-    if (e.target.closest('.rvdel')) { const r = rec(); if (r.rv) { delete r.rv[a]; if (!Object.keys(r.rv).length) delete r.rv; } changed(); redraw(a, li.classList.contains('revmode') ? 'rev' : li.classList.contains('marking') ? 'err' : false); return; }
+    if (e.target.closest('.ebtn')) { setMarking(a, li.classList.contains('notemode') ? false : li.classList.contains('revmode') ? 'note' : li.classList.contains('marking') ? 'rev' : 'err'); return; }
+    const vb = e.target.closest('.mvar');
+    if (vb) {
+      const row = vb.closest('.mark'), open = $('.mvlist', row); $$('#ayat .mvlist').forEach(x => x.remove()); if (open) return;
+      const m = marksOf(rec(), a)[+vb.dataset.m], h = wordHist(cur(), a, m.f, m.t);
+      row.insertAdjacentHTML('beforeend', `<div class="mvlist"><b>أخطأ فيها ${h.n} ${h.n === 1 ? 'طالب' : 'طلاب'} من قبل</b>${h.vs.length ? h.vs.map(([x, c]) => `<button type="button" class="mvopt" data-x="${esc(x)}"><span>${xHtml(x)}</span><small>${c}×</small></button>`).join('') : '<small>لم تُكتب طريقة نطقهم.</small>'}</div>`);
+      return;
+    }
+    const vo = e.target.closest('.mvopt');
+    if (vo) { const row = vo.closest('.mark'), r = rec(); r.w[a][+row.dataset.m].x = vo.dataset.x; changed(); redraw(a, li.classList.contains('notemode') ? 'note' : li.classList.contains('revmode') ? 'rev' : 'err'); return; }
+    if (e.target.closest('.rvdel')) { const r = rec(); if (r.rv) { delete r.rv[a]; if (!Object.keys(r.rv).length) delete r.rv; } changed(); redraw(a, li.classList.contains('notemode') ? 'note' : li.classList.contains('revmode') ? 'rev' : li.classList.contains('marking') ? 'err' : false); return; }
     if (e.target.closest('.mdel')) { delMark(a, e.target.closest('.mark')); return; }
     if (e.target.closest('.abtn') && !li.classList.contains('marking')) { $$('#ayat li.marking').forEach(x => redraw(+x.dataset.a, false)); cycle(a); }
   });
@@ -1695,8 +1925,9 @@ function bindAyat(ay) {
     const el = document.elementFromPoint(e.clientX, e.clientY), w = el && el.closest && el.closest('.w');
     if (w && drag.li.contains(w) && +w.dataset.i !== drag.e) { drag.e = +w.dataset.i; paintSel(); }
   });
-  ay.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.li.classList.contains('revmode')) addRv(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else addMark(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); });
-  ay.addEventListener('pointercancel', () => { if (drag) { const d = drag; drag = null; redraw(d.a, d.li.classList.contains('revmode') ? 'rev' : 'err'); } });
+  ['pointerdown', 'click'].forEach(ev => ay.addEventListener(ev, e => { audPreview(e); }, true));
+  ay.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.li.classList.contains('notemode')) addNw(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else if (d.li.classList.contains('revmode')) addRv(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else addMark(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); });
+  ay.addEventListener('pointercancel', () => { if (drag) { const d = drag; drag = null; redraw(d.a, d.li.classList.contains('notemode') ? 'note' : d.li.classList.contains('revmode') ? 'rev' : 'err'); } });
   /* تظليل الحرف الخطأ بالماوس داخل خانة ما قرأه الطالب: يتلوّن بالأحمر، وتظليله مرة أخرى يعيده */
   const markSel = () => {
     const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
@@ -1735,7 +1966,7 @@ function changed() {
   const st = studs.find(s => s.id === S.ui.student), i = studs.indexOf(st);
   const r0 = sh.recs[S.ui.student];
   if (r0 && r0.absent && Object.values(r0.s || {}).some(v => v > 0)) { r0.absent = false; const ab = $('#absent'); if (ab) ab.setAttribute('aria-pressed', 'false'); }
-  $('#sbar').innerHTML = barHtml(st, calc(sh, st.id));
+  $('#sbar').innerHTML = barHtml(st, calc(sh, st.id)); audTop();
   const li = $(`#roster li[data-s="${S.ui.student}"]`);
   if (li) li.outerHTML = rosterItem(sh, st, i);
   $('#r-done').textContent = doneTxt(sh, studs);
@@ -1760,6 +1991,84 @@ function barHtml(st, k) {
 }
 
 /* ---------- view: results ---------- */
+/* ---------- نسخ التقرير ولصقه: لنقل تسميع سُجّل في كشف طالب آخر بالخطأ ---------- */
+const CLIP = () => { try { return JSON.parse(localStorage.getItem('tasmee3-clip') || 'null'); } catch (e) { return null; } };
+const recHas = (r, a) => !!r && (r.s[a] != null || (r.e && (r.e[a] || []).length) || (r.w && (r.w[a] || []).length) || (r.rv && (r.rv[a] || []).length) || (r.nw && (r.nw[a] || []).length));
+function mdl(html) {
+  const m = document.createElement('div'); m.className = 'mdl';
+  m.innerHTML = `<div class="mdl-box" role="dialog">${html}</div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) m.remove(); });
+  m.addEventListener('keydown', e => { if (e.key === 'Escape') m.remove(); });
+  return m;
+}
+function ayDesc(sh, r, a) {
+  const v = r.s[a], n = errCount(r, a);
+  return (v == null ? 'بلا درجة' : 'الدرجة ' + v) + (n ? ' · أخطاء النطق ' + n : '');
+}
+function copyDlg(sh) {
+  const c = cls(sh.classId), studs = c.students.filter(s => sh.recs[s.id] && calc(sh, s.id).ev);
+  if (!studs.length) { toast('لا يوجد في هذا الكشف تسميع لنسخه', true); return; }
+  let sid = studs.some(s => s.id === S.ui.student) ? S.ui.student : studs[0].id;
+  const m = mdl(`<b class="mdl-t">نسخ التقرير</b><small>اختر الطالب ثم الآيات التي تريد نسخها، ثم الصقها في الطالب الصحيح.</small>
+    <label class="fld"><span>الطالب</span><select id="cp-st">${studs.map(s => `<option value="${s.id}"${s.id === sid ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+    <div class="cp-all"><label><input type="checkbox" id="cp-all" checked> تحديد الكل</label><span id="cp-n"></span></div>
+    <ul class="cp-list" id="cp-list"></ul>
+    <div class="mdl-acts"><button type="button" class="btn primary" id="cp-go">نسخ</button><span class="sp"></span><button type="button" class="btn ghost" data-x>إلغاء</button></div>`);
+  const draw = () => {
+    const r = sh.recs[sid];
+    $('#cp-list', m).innerHTML = Array.from({ length: sh.to - sh.from + 1 }, (_, k) => sh.from + k).map(a => `<li><label><input type="checkbox" data-a="${a}" checked><b>آية ${a}</b><span>${ayDesc(sh, r, a)}</span></label></li>`).join('');
+    $('#cp-all', m).checked = true; cnt();
+  };
+  const cnt = () => { const all = $$('#cp-list input', m), on = all.filter(x => x.checked).length; $('#cp-n', m).textContent = on + ' من ' + all.length; $('#cp-all', m).checked = on === all.length; $('#cp-all', m).indeterminate = on > 0 && on < all.length; };
+  draw();
+  $('#cp-st', m).addEventListener('change', e => { sid = e.target.value; draw(); });
+  $('#cp-all', m).addEventListener('change', e => { $$('#cp-list input', m).forEach(x => { x.checked = e.target.checked; }); cnt(); });
+  $('#cp-list', m).addEventListener('change', cnt);
+  $('#cp-go', m).addEventListener('click', () => {
+    const r = sh.recs[sid], ayat = $$('#cp-list input', m).filter(x => x.checked).map(x => +x.dataset.a);
+    if (!ayat.length) { toast('اختر آية واحدة على الأقل', true); return; }
+    const pick = o => o && ayat.reduce((t, a) => { if (o[a] != null) t[a] = JSON.parse(JSON.stringify(o[a])); return t; }, {});
+    const full = ayat.length === sh.to - sh.from + 1;
+    const clip = { surah: sh.surah, from: sh.from, to: sh.to, src: c.students.find(s => s.id === sid).name, ayat, full, s: pick(r.s), e: pick(r.e), w: pick(r.w), rv: pick(r.rv), nw: pick(r.nw) };
+    if (full) Object.assign(clip, { date: r.date || '', absent: !!r.absent, note: r.note || '' });
+    try { localStorage.setItem('tasmee3-clip', JSON.stringify(clip)); } catch (e) {}
+    m.remove(); toast('نُسخ ' + (full ? 'التقرير كاملاً' : ayat.length + ' آية') + ' من ' + clip.src);
+    const pb = $('#x-paste'); if (pb) pb.disabled = false;
+  });
+}
+function pasteDlg(sh) {
+  const clip = CLIP(); if (!clip) { toast('لا يوجد تقرير منسوخ', true); return; }
+  if (clip.surah !== sh.surah) { toast('التقرير المنسوخ من سورة ' + sname(clip.surah) + '، والكشف المفتوح لسورة ' + sname(sh.surah), true); return; }
+  const c = cls(sh.classId), ayat = clip.ayat.filter(a => a >= sh.from && a <= sh.to);
+  if (!ayat.length) { toast('الآيات المنسوخة خارج مدى هذا الكشف', true); return; }
+  const m = mdl(`<b class="mdl-t">لصق التقرير</b><small>المنسوخ: ${clip.full ? 'التقرير كاملاً' : ayat.length + ' آية (' + ayat.join('، ') + ')'} من «${esc(clip.src)}» · سورة ${esc(sname(clip.surah))}</small>
+    <label class="fld"><span>الصقه في الطالب</span><select id="ps-st"><option value="">اختر الطالب…</option>${c.students.map(s => `<option value="${s.id}">${esc(s.name)}${calc(sh, s.id).ev ? ' — عنده تسميع' : ''}</option>`).join('')}</select></label>
+    <p class="mdl-warn" id="ps-warn" hidden></p>
+    <div class="mdl-acts"><button type="button" class="btn primary" id="ps-go" disabled>لصق</button><span class="sp"></span><button type="button" class="btn ghost" data-x>إلغاء</button></div>`);
+  const sel = $('#ps-st', m), go = $('#ps-go', m), warn = $('#ps-warn', m);
+  sel.addEventListener('change', () => {
+    const r = sh.recs[sel.value], hit = ayat.filter(a => recHas(r, a));
+    go.disabled = !sel.value;
+    warn.hidden = !hit.length;
+    warn.innerHTML = hit.length ? `⚠️ <b>تنبيه:</b> هذا الطالب عنده تسميع مسجّل في ${hit.length === ayat.length ? 'كل الآيات التي ستُلصق' : hit.length + ' آية منها (' + hit.join('، ') + ')'}. اللصق سيحذفه ويضع مكانه التقرير المنسوخ.` : '';
+    go.textContent = hit.length ? 'لصق واستبدال التسميع الموجود' : 'لصق';
+    go.classList.toggle('danger', !!hit.length); go.classList.toggle('primary', !hit.length);
+  });
+  go.addEventListener('click', () => {
+    const sid = sel.value; if (!sid) return;
+    const r = sh.recs[sid] = sh.recs[sid] || { s: {}, e: {} };
+    try { localStorage.setItem('tasmee3-unpaste', JSON.stringify({ sh: sh.id, sid, rec: JSON.parse(JSON.stringify(r)) })); } catch (e) {}
+    ['s', 'e', 'w', 'rv', 'nw'].forEach(k => {
+      ayat.forEach(a => { const v = clip[k] && clip[k][a]; if (v != null) { r[k] = r[k] || {}; r[k][a] = JSON.parse(JSON.stringify(v)); } else if (r[k]) delete r[k][a]; });
+      if (r[k] && k !== 's' && k !== 'e' && !Object.keys(r[k]).length) delete r[k];
+    });
+    if (clip.full) { if (clip.date) r.date = clip.date; if (clip.absent) r.absent = true; else delete r.absent; if (clip.note) r.note = clip.note; }
+    else if (!r.date) r.date = today();
+    m.remove(); save(); rResults();
+    toast('لُصق التقرير في ' + c.students.find(s => s.id === sid).name);
+  });
+}
 function rResults() {
   const v = $('#v-results');
   if (!S.sheets.length) { v.innerHTML = '<section class="panel"><p class="empty">لا توجد كشوف بعد. افتح كشفاً من تبويب «التسميع».</p></section>'; return; }
@@ -1805,6 +2114,8 @@ function rResults() {
       <label class="fld"><span>ترتيب الجدول</span><select id="x-sort"><option value="list"${S.ui.resSort === 'list' ? ' selected' : ''}>حسب القائمة</option><option value="rank"${S.ui.resSort === 'rank' ? ' selected' : ''}>حسب أفضل تسميع</option></select></label>
       ${noErrBtn()}
       <button class="btn primary" id="x-xlsx">تصدير إلى Excel</button>
+      <button class="btn ghost" id="x-copy" title="انسخ تسميع طالب كله أو آيات منه">نسخ التقرير</button>
+      <button class="btn ghost" id="x-paste" title="الصق التسميع المنسوخ في طالب آخر"${CLIP() ? '' : ' disabled'}>لصق التقرير</button>
       <button class="btn ghost" id="x-edit">فتح في التسميع</button>
       <button class="btn danger" id="x-del" data-msg="حذف هذا الكشف؟">حذف الكشف</button>
     </section>
@@ -1825,6 +2136,8 @@ function rResults() {
   $('#x-sheet').addEventListener('change', e => { S.ui.resSheet = e.target.value; save(); rResults(); });
   $('#x-sort').addEventListener('change', e => { S.ui.resSort = e.target.value; save(); rResults(); });
   $('#x-xlsx').addEventListener('click', () => exportXlsx(sh));
+  $('#x-copy').addEventListener('click', () => copyDlg(sh));
+  $('#x-paste').addEventListener('click', () => pasteDlg(sh));
   $('#x-edit').addEventListener('click', () => { S.ui.sheet = sh.id; S.ui.tab = 'recite'; save(); render(); window.scrollTo(0, 0); });
   $('#x-del').addEventListener('click', e => arm(e.currentTarget, () => {
     markDel(sh.id); S.sheets = S.sheets.filter(s => s.id !== sh.id);
