@@ -1619,10 +1619,10 @@ function openNote() {
   const old = (cur().recs[S.ui.student] || {}).note || '';
   const m = document.createElement('div');
   m.id = 'note-dlg';
-  m.innerHTML = `<div class="nd-box" role="dialog" aria-label="ملاحظات"><div class="nd-head"><span class="nd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg></span><div><b>ملاحظات عن ${esc(st.name)}</b><small>تُرفق في تقرير PDF ورسالة الواتساب</small></div><button type="button" class="nd-close" data-a="x" aria-label="إغلاق">✕</button></div>
+  m.innerHTML = `<div class="nd-box" role="dialog" aria-label="ملاحظات"><div class="nd-head"><span class="nd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg></span><div><b>ملاحظات عن ${esc(st.name)}</b></div><button type="button" class="nd-close" data-a="x" aria-label="إغلاق">✕</button></div>
     <div class="nd-comp"><textarea id="nd-t" rows="1" placeholder="اكتب ملاحظتك هنا…">${esc(old)}</textarea></div>
     <div class="nd-acts"><button type="button" class="btn primary" data-a="save">حفظ</button><button type="button" class="btn ghost nd-addlib" data-a="lib" title="ظلّل جزءاً من الرسالة ثم اضغط لإضافته إلى الرسائل الجاهزة">＋ إضافة للمكتبة</button>${old ? '<button type="button" class="btn danger" data-a="del">حذف الملاحظة</button>' : ''}<span class="sp"></span><button type="button" class="btn ghost" data-a="x">إلغاء</button></div>
-    <div class="nd-lib"><div class="nd-lh"><b>نماذج جاهزة</b><small>اضغط العبارة لتُكتب مكان مؤشر الكتابة · اسحبها إلى قسم لتصنيفها</small></div><div class="nd-cols" id="nd-lib"></div></div></div>`;
+    <div class="nd-lib"><div class="nd-lh"><b>نماذج جاهزة</b></div><div class="nd-cols" id="nd-lib"></div></div></div>`;
   document.body.appendChild(m);
   const t = $('#nd-t', m); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
   const fit = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, Math.round(innerHeight * 0.3)) + 'px'; };
@@ -1641,10 +1641,10 @@ function openNote() {
     const hits = qq ? allNotes().filter(x => normAr(x).includes(qq)).slice(0, 80) : [];
     const col = (id, name, list, del) => `<section class="nd-col" data-cat="${id}"><header><b>${esc(name)}</b><span>${list.length}</span>${del ? `<button type="button" class="nd-cdel" data-cat="${id}" title="حذف القسم (تعود عباراته إلى غير المصنّفة)">✕</button>` : ''}</header><ul>${list.map(x => item(x, true)).join('') || '<li class="nd-empty">اسحب العبارات إلى هنا</li>'}</ul></section>`;
     $('#nd-lib', m).innerHTML =
-      `<section class="nd-col nd-search"><header><input type="search" id="nd-q" placeholder="ابحث في كل الملاحظات…" value="${esc(q)}" autocomplete="off"></header><ul>${qq ? (hits.map(x => item(x, false)).join('') || '<li class="nd-empty">لا نتائج</li>') : '<li class="nd-empty">اكتب كلمة للبحث في كل الملاحظات المحفوظة في الموقع</li>'}</ul></section>`
+      `<section class="nd-col nd-search"><header><input type="search" id="nd-q" placeholder="ابحث في كل الملاحظات…" value="${esc(q)}" autocomplete="off"></header><ul>${qq ? (hits.map(x => item(x, false)).join('') || '<li class="nd-empty">لا نتائج</li>') : ''}</ul></section>`
       + col('', 'غير مصنّفة', L.filter(x => !catOf(x) || !C.some(c => c.id === catOf(x))), false)
       + C.map(c => col(c.id, c.n, L.filter(x => catOf(x) === c.id), true)).join('')
-      + `<button type="button" class="nd-plus" id="nd-plus" title="قسم جديد"><span>＋</span><small>قسم جديد</small></button>`;
+      + `<button type="button" class="nd-plus" id="nd-plus" title="قسم جديد"><span>＋</span></button>`;
     const qi = $('#nd-q', m); qi.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; drawLib(); const n = $('#nd-q', m); n.focus(); n.setSelectionRange(pos, pos); });
   };
   drawLib();
