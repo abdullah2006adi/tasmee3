@@ -365,9 +365,9 @@ kbd{font-family:inherit;font-size:.8rem;border:1px solid var(--line-2);border-bo
 .ebtn.nt[aria-pressed="true"]{background:#2F6FB5;border-color:#245A94;color:#fff;box-shadow:0 8px 18px -10px #1F4E86}
 .ayah .w.ntw{text-decoration:underline dotted #2F6FB5;text-decoration-thickness:3px;text-underline-offset:9px}
 .mark{position:relative}
-.mvar{position:absolute;inset-inline-start:-44px;top:50%;transform:translateY(-50%);min-width:32px;height:32px;padding:0 8px;border-radius:999px;border:1.5px solid #E0A21B;background:#FFF4DC;color:#8A5200;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.mvar{position:absolute;inset-inline-start:-58px;top:0;bottom:0;height:auto;aspect-ratio:1;min-width:0;font-size:1rem !important;padding:0;border-radius:999px;border:1.5px solid #E0A21B;background:#FFF4DC;color:#8A5200;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
 .mvar:hover{background:#FFE7B0}
-@media (max-width:760px){ .mvar{position:static;transform:none;flex:none} }
+@media (max-width:760px){ .mvar{position:static;transform:none;flex:none;height:34px;min-width:34px} }
 .mvlist{position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:20;min-width:240px;max-width:min(460px,90vw);max-height:300px;overflow:auto;display:grid;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
 .mvlist > b{font-size:.85rem;color:var(--muted);font-weight:700;padding:2px 4px 6px}
 .mvlist > small{color:var(--muted);padding:4px}
@@ -1939,7 +1939,10 @@ function addNw(a, f, t) {
   if (cur0.size) r.nw[a] = [...cur0].sort((p, q) => p - q); else { delete r.nw[a]; if (!Object.keys(r.nw).length) delete r.nw; }
   changed(); redraw(a, 'note');
   const b = $('#r-note'); if (b) { b.classList.toggle('has', !!r.note); b.title = r.note || 'ملاحظات تُرفق في التقرير ورسالة الواتساب'; }
-  toast(all ? 'حُذفت من الملاحظات' : 'أُضيفت إلى الملاحظات: «' + txt + '»');
+  if (all) { toast('حُذفت من الملاحظات'); return; }
+  /* تُفتح نافذة الملاحظات مباشرة والمؤشر في آخر السطر الجديد لتكمل الكتابة */
+  openNote();
+  const ta = $('#nd-t'); if (ta) { const line = nwLine(a, txt), k = ta.value.lastIndexOf(line.trim()); const pos = Math.min(k >= 0 ? k + line.length : ta.value.length, ta.value.length); ta.setSelectionRange(pos, pos); ta.dispatchEvent(new Event('select')); }
 }
 /* كلمات «يراجَع»: لا تنقص الدرجة ولا تظهر في التقرير */
 function addRv(a, f, t) {
