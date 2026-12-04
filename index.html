@@ -374,6 +374,13 @@ kbd{font-family:inherit;font-size:.8rem;border:1px solid var(--line-2);border-bo
 .mvopt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:1.05rem;cursor:pointer}
 .mvopt:hover{border-color:var(--accent);background:var(--accent-soft)}
 .mvopt small{color:var(--muted);font-size:.8rem}
+.mvrow{display:flex;gap:6px;align-items:stretch}
+.mvrow .mvopt{flex:1;min-width:0}
+.mvedit,.mvok{flex:none;width:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.mvedit svg{width:16px;height:16px}
+.mvedit:hover{color:var(--accent);border-color:var(--accent)}
+.mvok{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:800}
+.mvin{flex:1;min-width:0;border:1.5px solid var(--accent);border-radius:10px;padding:6px 10px;font:inherit;font-size:1.05rem;background:var(--surface);color:var(--ink)}
 .mvopt .xr{color:#D92D20;font-weight:800}
 :root[data-mode="dark"] .mvar{background:rgba(229,154,18,.14);color:#F6C56B}
 .btn.rec{background:linear-gradient(180deg,#FFF6F6,#FBE3E3);border:1.5px solid #E2A4A4;color:#9B2C2C;box-shadow:inset 0 1px 0 #fff,0 3px 0 #EBC0C0}
@@ -1004,6 +1011,29 @@ body{padding-bottom:0}
 #note-dlg .nd-col{flex-basis:clamp(220px,18vw,300px)}
 #note-dlg .nd-plus{flex-basis:110px}
 @media (max-width:760px){ #note-dlg .nd-box{width:calc(100vw - 16px);height:calc(100vh - 16px);padding:0 12px 12px} .nd-head{margin:0 -12px;padding:12px} }
+
+/* مكتبة الملاحظات: خمس قوائم في كل سطر، وكل قائمة بارتفاع محتواها */
+#note-dlg .nd-lib{overflow:auto}
+#note-dlg .nd-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;overflow:visible;gap:14px}
+#note-dlg .nd-col{flex:none;width:auto;grid-template-rows:auto auto;max-height:min(52vh,440px)}
+#note-dlg .nd-col ul{max-height:calc(min(52vh,440px) - 62px);overflow:auto}
+#note-dlg .nd-col ul:empty{display:none}
+#note-dlg .nd-col header{cursor:grab}
+#note-dlg .nd-col.ins-b{box-shadow:inset -4px 0 0 var(--accent),0 4px 0 #E1D8C4}
+#note-dlg .nd-col.ins-a{box-shadow:inset 4px 0 0 var(--accent),0 4px 0 #E1D8C4}
+#note-dlg .nd-plus{min-height:64px;align-self:start}
+#note-dlg .nd-plus span{width:44px;height:44px;font-size:1.5rem}
+.nd-cren,.nd-cdel{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0}
+.nd-cren svg{width:16px;height:16px}
+.nd-cren:hover{color:var(--accent);background:var(--accent-soft)}
+.nd-ren{flex:1;min-width:0;border:1.5px solid var(--accent);border-radius:8px;padding:4px 8px;font:inherit;font-weight:700;background:var(--surface);color:var(--ink)}
+.nd-acts{position:relative}
+.nd-pick{position:absolute;top:calc(100% + 6px);z-index:5;inset-inline-start:110px;display:grid;gap:4px;min-width:220px;max-height:300px;overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.nd-pick button{text-align:right;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.nd-pick button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.nd-pick .nd-pick-new{color:var(--accent);background:transparent;border-style:dashed}
+@media (max-width:1100px){ #note-dlg .nd-cols{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){ #note-dlg .nd-cols{grid-template-columns:minmax(0,1fr)} }
 </style>
 <script>(function(){var m;try{m=localStorage.getItem('tasmee3-theme')}catch(e){}if(m==='light'||m==='dark')document.documentElement.dataset.theme=m;var d=m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.mode=d?'dark':'light'})()</script>
 </head>
@@ -1631,33 +1661,43 @@ function openNote() {
   const lib = () => (S.wa && Array.isArray(S.wa.notes) ? S.wa.notes : []);
   const cats = () => (S.wa && Array.isArray(S.wa.cats) ? S.wa.cats : []);
   const catOf = x => (S.wa && S.wa.ncat && S.wa.ncat[x]) || '';
-  const waEdit = () => { S.wa = S.wa || {}; S.wa.notes = lib().slice(); S.wa.cats = cats().slice(); S.wa.ncat = Object.assign({}, S.wa.ncat || {}); };
-  let q = '';
-  /* كل الملاحظات المحفوظة في الموقع: عبارات المكتبة وملاحظات الطلاب في كل الكشوف */
+  const waEdit = () => { S.wa = S.wa || {}; S.wa.notes = lib().slice(); S.wa.cats = cats().map(c => Object.assign({}, c)); S.wa.ncat = Object.assign({}, S.wa.ncat || {}); };
+  /* العبارات غير المصنّفة سابقاً تُنقل إلى قسم «عام» */
+  { const C = cats(), loose = lib().filter(x => !C.some(c => c.id === catOf(x))); if (loose.length) { waEdit(); let g = S.wa.cats.find(c => c.n === 'عام'); if (!g) { g = { id: 'k' + Date.now().toString(36), n: 'عام' }; S.wa.cats.unshift(g); } loose.forEach(x => { S.wa.ncat[x] = g.id; }); save(); } }
+  let q = '', editCat = null;
   const allNotes = () => { const set = new Set(lib()); S.sheets.forEach(x => Object.values(x.recs || {}).forEach(r => String(r.note || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(l => set.add(l)))); return [...set]; };
-  const item = (x, rm) => `<li draggable="true" data-t="${esc(x)}"><button type="button" class="nd-use" data-t="${esc(x)}">${esc(x)}</button>${rm ? `<button type="button" class="nd-rm" data-t="${esc(x)}" aria-label="حذف من المكتبة" title="حذف من المكتبة">✕</button>` : ''}</li>`;
+  const item = (x, rm) => `<li draggable="true" data-t="${esc(x)}"><button type="button" class="nd-use" data-t="${esc(x)}">${esc(x)}</button>${rm ? `<button type="button" class="nd-rm" data-t="${esc(x)}" aria-label="حذف" title="حذف">✕</button>` : ''}</li>`;
+  const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
   const drawLib = () => {
     const L = lib(), C = cats(), qq = normAr(q);
     const hits = qq ? allNotes().filter(x => normAr(x).includes(qq)).slice(0, 80) : [];
-    const col = (id, name, list, del) => `<section class="nd-col" data-cat="${id}"><header><b>${esc(name)}</b><span>${list.length}</span>${del ? `<button type="button" class="nd-cdel" data-cat="${id}" title="حذف القسم (تعود عباراته إلى غير المصنّفة)">✕</button>` : ''}</header><ul>${list.map(x => item(x, true)).join('') || '<li class="nd-empty">اسحب العبارات إلى هنا</li>'}</ul></section>`;
+    const col = c => { const list = L.filter(x => catOf(x) === c.id); return `<section class="nd-col" data-cat="${c.id}"><header draggable="true" data-cat="${c.id}" title="اسحب لتغيير الترتيب">${editCat === c.id ? `<input class="nd-ren" data-cat="${c.id}" value="${esc(c.n)}">` : `<b>${esc(c.n)}</b>`}<span>${list.length}</span><button type="button" class="nd-cren" data-cat="${c.id}" title="تعديل العنوان">${PEN}</button><button type="button" class="nd-cdel" data-cat="${c.id}" title="حذف القائمة">✕</button></header><ul>${list.map(x => item(x, true)).join('')}</ul></section>`; };
     $('#nd-lib', m).innerHTML =
       `<section class="nd-col nd-search"><header><input type="search" id="nd-q" placeholder="ابحث في كل الملاحظات…" value="${esc(q)}" autocomplete="off"></header><ul>${qq ? (hits.map(x => item(x, false)).join('') || '<li class="nd-empty">لا نتائج</li>') : ''}</ul></section>`
-      + col('', 'غير مصنّفة', L.filter(x => !catOf(x) || !C.some(c => c.id === catOf(x))), false)
-      + C.map(c => col(c.id, c.n, L.filter(x => catOf(x) === c.id), true)).join('')
-      + `<button type="button" class="nd-plus" id="nd-plus" title="قسم جديد"><span>＋</span></button>`;
+      + C.map(col).join('')
+      + `<button type="button" class="nd-plus" id="nd-plus" title="قائمة جديدة"><span>＋</span></button>`;
     const qi = $('#nd-q', m); qi.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; drawLib(); const n = $('#nd-q', m); n.focus(); n.setSelectionRange(pos, pos); });
+    const ri = $('.nd-ren', m);
+    if (ri) { ri.focus(); ri.select(); const done = ok => { if (editCat == null) return; const id = editCat; editCat = null; const n = ri.value.trim(); if (ok && n) { waEdit(); const c = S.wa.cats.find(x => x.id === id); if (c) c.n = n; save(); } drawLib(); };
+      ri.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); } });
+      ri.addEventListener('blur', () => done(true)); }
   };
   drawLib();
   let caret = [t.value.length, t.value.length];
   const keep = () => { caret = [t.selectionStart, t.selectionEnd]; };
   ['keyup', 'mouseup', 'select', 'input', 'touchend', 'blur'].forEach(ev => t.addEventListener(ev, keep));
-  m.addEventListener('mousedown', e => { if (e.target.closest('.nd-use,.nd-addlib')) e.preventDefault(); });
+  m.addEventListener('mousedown', e => { if (e.target.closest('.nd-use,.nd-addlib,.nd-pick button')) e.preventDefault(); });
+  const putIn = (piece, cid) => { waEdit(); if (!S.wa.notes.includes(piece)) S.wa.notes.push(piece); S.wa.ncat[piece] = cid; save(); drawLib(); const c = S.wa.cats.find(x => x.id === cid); toast('أُضيفت إلى «' + (c ? c.n : '') + '»'); };
   const addLib = () => {
     let piece = t.value.slice(caret[0], caret[1]).trim(); if (!piece) piece = t.value.trim();
     if (!piece) { toast('اكتب الرسالة أو ظلّل جزءاً منها أولاً', true); return; }
-    waEdit();
-    if (S.wa.notes.includes(piece)) { toast('هذه العبارة موجودة في المكتبة'); return; }
-    S.wa.notes.push(piece); save(); drawLib(); toast('أُضيفت إلى المكتبة');
+    const old = $('.nd-pick', m); if (old) { old.remove(); return; }
+    const C = cats();
+    if (!C.length) { newCat(id => putIn(piece, id)); return; }
+    const btn = $('.nd-addlib', m);
+    btn.insertAdjacentHTML('afterend', `<div class="nd-pick">${C.map(c => `<button type="button" data-cat="${c.id}">${esc(c.n)}</button>`).join('')}<button type="button" class="nd-pick-new">＋ قائمة جديدة</button></div>`);
+    const pk = $('.nd-pick', m);
+    pk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pk.remove(); if (b.dataset.cat) putIn(piece, b.dataset.cat); else newCat(id => putIn(piece, id)); });
   };
   const useTxt = x => {
     if (x == null) return;
@@ -1666,41 +1706,51 @@ function openNote() {
     t.value = before + pre + x + post + after;
     const pos = (before + pre + x).length; t.focus(); t.setSelectionRange(pos, pos); caret = [pos, pos]; fit();
   };
-  const newCat = () => {
-    const d = mdl(`<b class="mdl-t">قسم جديد</b><label class="fld"><span>اسم القسم</span><input id="nc-n" autocomplete="off" placeholder="مثال: مخارج الحروف"></label><div class="mdl-acts"><button type="button" class="btn primary" id="nc-go">إضافة</button><span class="sp"></span><button type="button" class="btn ghost" data-x>إلغاء</button></div>`);
+  const newCat = then => {
+    const d = mdl(`<b class="mdl-t">قائمة جديدة</b><label class="fld"><span>عنوان القائمة</span><input id="nc-n" autocomplete="off"></label><div class="mdl-acts"><button type="button" class="btn primary" id="nc-go">إضافة</button><span class="sp"></span><button type="button" class="btn ghost" data-x>إلغاء</button></div>`);
     d.style.zIndex = 70; const inp = $('#nc-n', d); inp.focus();
-    const go = () => { const n = inp.value.trim(); if (!n) { inp.focus(); return; } waEdit(); S.wa.cats.push({ id: 'k' + Date.now().toString(36), n }); save(); d.remove(); drawLib(); const cs = $('#nd-lib', m); cs.scrollLeft = -cs.scrollWidth; };
+    const go = () => { const n = inp.value.trim(); if (!n) { inp.focus(); return; } waEdit(); const id = 'k' + Date.now().toString(36); S.wa.cats.push({ id, n }); save(); d.remove(); drawLib(); if (typeof then === 'function') then(id); };
     $('#nc-go', d).addEventListener('click', go); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
   };
   $('#nd-lib', m).addEventListener('click', e => {
-    const u = e.target.closest('.nd-use'), r = e.target.closest('.nd-rm'), cd = e.target.closest('.nd-cdel');
+    const u = e.target.closest('.nd-use'), r = e.target.closest('.nd-rm'), cd = e.target.closest('.nd-cdel'), cr = e.target.closest('.nd-cren');
     if (u) useTxt(u.dataset.t);
     else if (r) { waEdit(); S.wa.notes = S.wa.notes.filter(x => x !== r.dataset.t); delete S.wa.ncat[r.dataset.t]; save(); drawLib(); }
-    else if (cd) { waEdit(); S.wa.cats = S.wa.cats.filter(c => c.id !== cd.dataset.cat); Object.keys(S.wa.ncat).forEach(k => { if (S.wa.ncat[k] === cd.dataset.cat) delete S.wa.ncat[k]; }); save(); drawLib(); }
+    else if (cr) { editCat = cr.dataset.cat; drawLib(); }
+    else if (cd) arm(cd, () => { waEdit(); const id = cd.dataset.cat; S.wa.cats = S.wa.cats.filter(c => c.id !== id); S.wa.notes = S.wa.notes.filter(x => S.wa.ncat[x] !== id); Object.keys(S.wa.ncat).forEach(k => { if (S.wa.ncat[k] === id) delete S.wa.ncat[k]; }); save(); drawLib(); });
     else if (e.target.closest('#nd-plus')) newCat();
   });
-  /* سحب العبارة إلى قسم */
-  let dragT = null;
-  $('#nd-lib', m).addEventListener('dragstart', e => { const li = e.target.closest('li[data-t]'); if (!li) return; dragT = li.dataset.t; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', dragT); } catch (x) {} li.classList.add('dragging'); });
-  $('#nd-lib', m).addEventListener('dragend', () => { dragT = null; $$('.nd-col.over,.dragging', m).forEach(x => x.classList.remove('over', 'dragging')); });
-  $('#nd-lib', m).addEventListener('dragover', e => { const c = e.target.closest('.nd-col:not(.nd-search)'); if (!c || dragT == null) return; e.preventDefault(); $$('.nd-col.over', m).forEach(x => x !== c && x.classList.remove('over')); c.classList.add('over'); });
-  /* سحب باللمس (آيباد وآيفون): ضغطة مطوّلة على العبارة ثم اسحبها إلى القسم */
+  /* السحب: عبارة إلى قائمة، أو قائمة لتغيير ترتيبها */
+  let drag = null;
+  const dropOn = (c, before) => {
+    if (!drag || !c) return;
+    waEdit();
+    if (drag.k === 't') { if (!S.wa.notes.includes(drag.v)) S.wa.notes.push(drag.v); S.wa.ncat[drag.v] = c.dataset.cat; }
+    else { const L = S.wa.cats, from = L.findIndex(x => x.id === drag.v); if (from < 0 || drag.v === c.dataset.cat) { drag = null; drawLib(); return; } const it = L.splice(from, 1)[0]; let to = L.findIndex(x => x.id === c.dataset.cat); if (!before) to++; L.splice(to, 0, it); }
+    drag = null; save(); drawLib();
+  };
+  const sideOf = (c, x) => { const r = c.getBoundingClientRect(), rtl = getComputedStyle(c).direction === 'rtl'; return rtl ? x > r.left + r.width / 2 : x < r.left + r.width / 2; };
+  const lb = $('#nd-lib', m);
+  lb.addEventListener('dragstart', e => {
+    const h = e.target.closest('header[data-cat]'), li = e.target.closest('li[data-t]');
+    if (h && !e.target.closest('input,button')) drag = { k: 'c', v: h.dataset.cat, el: h.closest('.nd-col') };
+    else if (li) drag = { k: 't', v: li.dataset.t, el: li }; else return;
+    e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', drag.v); } catch (x) {} drag.el.classList.add('dragging');
+  });
+  lb.addEventListener('dragend', () => { if (drag && drag.el) drag.el.classList.remove('dragging'); drag = null; $$('.nd-col.over,.nd-col.ins-b,.nd-col.ins-a,.dragging', m).forEach(x => x.classList.remove('over', 'ins-b', 'ins-a', 'dragging')); });
+  lb.addEventListener('dragover', e => { const c = e.target.closest('.nd-col:not(.nd-search)'); if (!c || !drag) return; e.preventDefault(); $$('.nd-col.over,.nd-col.ins-b,.nd-col.ins-a', m).forEach(x => x !== c && x.classList.remove('over', 'ins-b', 'ins-a')); if (drag.k === 't') c.classList.add('over'); else { const b = sideOf(c, e.clientX); c.classList.toggle('ins-b', b); c.classList.toggle('ins-a', !b); } });
+  lb.addEventListener('drop', e => { const c = e.target.closest('.nd-col:not(.nd-search)'); if (!c || !drag) return; e.preventDefault(); dropOn(c, sideOf(c, e.clientX)); });
+  /* السحب باللمس: ضغطة مطوّلة ثم اسحب */
   { let tp = null, ghost = null;
     const toCol = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.nd-col:not(.nd-search)'); };
-    $('#nd-lib', m).addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const li = e.target.closest('li[data-t]'); if (!li) return;
-      tp = { li, x: e.clientX, y: e.clientY, on: false, id: e.pointerId, timer: setTimeout(() => { if (!tp) return; tp.on = true; li.classList.add('dragging'); ghost = document.createElement('div'); ghost.className = 'nd-ghost'; ghost.textContent = li.dataset.t; document.body.appendChild(ghost); ghost.style.left = tp.x + 'px'; ghost.style.top = tp.y + 'px'; }, 380) }; });
-    m.addEventListener('pointermove', e => { if (!tp) return; if (!tp.on) { if (Math.hypot(e.clientX - tp.x, e.clientY - tp.y) > 10) { clearTimeout(tp.timer); tp = null; } return; } e.preventDefault(); ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; const c = toCol(e.clientX, e.clientY); $$('.nd-col.over', m).forEach(x => x !== c && x.classList.remove('over')); if (c) c.classList.add('over'); }, { passive: false });
-    const done = e => { if (!tp) return; clearTimeout(tp.timer); const t0 = tp; tp = null; if (ghost) { ghost.remove(); ghost = null; } $$('.nd-col.over,.dragging', m).forEach(x => x.classList.remove('over', 'dragging')); if (!t0.on) return; const c = toCol(e.clientX, e.clientY); if (!c) return;
-      waEdit(); const tx = t0.li.dataset.t; if (!S.wa.notes.includes(tx)) S.wa.notes.push(tx); if (c.dataset.cat) S.wa.ncat[tx] = c.dataset.cat; else delete S.wa.ncat[tx]; save(); drawLib(); };
+    lb.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || e.target.closest('input,.nd-cren,.nd-cdel,.nd-rm')) return; const h = e.target.closest('header[data-cat]'), li = e.target.closest('li[data-t]'); if (!h && !li) return;
+      const d = h ? { k: 'c', v: h.dataset.cat, el: h.closest('.nd-col'), label: h.querySelector('b') ? h.querySelector('b').textContent : '' } : { k: 't', v: li.dataset.t, el: li, label: li.dataset.t };
+      tp = { d, x: e.clientX, y: e.clientY, on: false, timer: setTimeout(() => { if (!tp) return; tp.on = true; d.el.classList.add('dragging'); ghost = document.createElement('div'); ghost.className = 'nd-ghost'; ghost.textContent = d.label; document.body.appendChild(ghost); ghost.style.left = tp.x + 'px'; ghost.style.top = tp.y + 'px'; }, 380) }; });
+    m.addEventListener('pointermove', e => { if (!tp) return; if (!tp.on) { if (Math.hypot(e.clientX - tp.x, e.clientY - tp.y) > 10) { clearTimeout(tp.timer); tp = null; } return; } e.preventDefault(); ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; const c = toCol(e.clientX, e.clientY); $$('.nd-col.over,.nd-col.ins-b,.nd-col.ins-a', m).forEach(x => x !== c && x.classList.remove('over', 'ins-b', 'ins-a')); if (c) { if (tp.d.k === 't') c.classList.add('over'); else { const b = sideOf(c, e.clientX); c.classList.toggle('ins-b', b); c.classList.toggle('ins-a', !b); } } }, { passive: false });
+    const done = e => { if (!tp) return; clearTimeout(tp.timer); const t0 = tp; tp = null; if (ghost) { ghost.remove(); ghost = null; } $$('.nd-col.over,.nd-col.ins-b,.nd-col.ins-a,.dragging', m).forEach(x => x.classList.remove('over', 'ins-b', 'ins-a', 'dragging')); if (!t0.on) return; const c = toCol(e.clientX, e.clientY); if (!c) return; drag = t0.d; dropOn(c, sideOf(c, e.clientX)); };
     m.addEventListener('pointerup', done); m.addEventListener('pointercancel', e => { if (tp && tp.on) done(e); else if (tp) { clearTimeout(tp.timer); tp = null; } });
-    $('#nd-lib', m).addEventListener('contextmenu', e => { if (e.target.closest('li[data-t]')) e.preventDefault(); });
+    lb.addEventListener('contextmenu', e => { if (e.target.closest('li[data-t],header[data-cat]')) e.preventDefault(); });
   }
-  $('#nd-lib', m).addEventListener('drop', e => {
-    const c = e.target.closest('.nd-col:not(.nd-search)'); if (!c || dragT == null) return; e.preventDefault();
-    waEdit(); if (!S.wa.notes.includes(dragT)) S.wa.notes.push(dragT);
-    if (c.dataset.cat) S.wa.ncat[dragT] = c.dataset.cat; else delete S.wa.ncat[dragT];
-    dragT = null; save(); drawLib();
-  });
   const put = v => {
     const r = rec(), nv = v.trim();
     if (nv === (r.note || '')) { closeNote(); return; }
@@ -1738,6 +1788,18 @@ function wordsHtml(sh, r, a) {
   const bad = new Set(), tt = new Set(); marksOf(r, a).forEach(m => { for (let i = m.f; i <= m.t; i++) { bad.add(i); if (m.t0 != null) tt.add(i); } });
   const rv = new Set(rvOf(r, a)), nw = new Set(r.nw && Array.isArray(r.nw[a]) ? r.nw[a] : []);
   return wordsOf(sh, a).map((w, i) => `<span class="w${bad.has(i) ? ' bad' : ''}${rv.has(i) ? ' rvw' : ''}${nw.has(i) ? ' ntw' : ''}${tt.has(i) ? ' tt' : ''}" data-i="${i}">${esc(w)}</span>`).join(' ');
+}
+const PEN_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
+const mvListHtml = h => `<div class="mvlist"><b>أخطأ فيها ${h.n} ${h.n === 1 ? 'طالب' : 'طلاب'} من قبل</b>${h.vs.length ? h.vs.map(([x, c]) => `<div class="mvrow"><button type="button" class="mvopt" data-x="${esc(x)}"><span>${xHtml(x)}</span><small>${c}×</small></button><button type="button" class="mvedit" data-x="${esc(x)}" title="تعديل">${PEN_S}</button></div>`).join('') : '<small>لم تُكتب طريقة نطقهم.</small>'}</div>`;
+/* تعديل طريقة نطق مسجّلة: يتغيّر في كل التسميعات، وإن طابقت طريقة أخرى اندمجت معها */
+function mvRename(a, row, inp) {
+  const old = inp.dataset.old, nv0 = inp.value.trim(), sh0 = cur(), m0 = marksOf(rec(), a)[+row.dataset.m];
+  if (!nv0) { inp.focus(); return; }
+  const h = wordHist(sh0, a, m0.f, m0.t), same = h.vs.find(([x]) => x !== old && xPlain(x).trim() === nv0);
+  const nv = same ? same[0] : (xPlain(old).trim() === nv0 ? old : nv0);
+  if (nv !== old) S.sheets.forEach(x => { if (x.surah !== sh0.surah) return; Object.values(x.recs || {}).forEach(r => marksOf(r, a).forEach(m => { if (m.f === m0.f && m.t === m0.t && String(m.x || '').trim() === old) m.x = nv; })); });
+  save(); if (nv !== old) toast(same ? 'اندمجت مع طريقة مسجّلة' : 'عُدّلت');
+  const L = $('.mvlist', row); if (L) L.outerHTML = mvListHtml(wordHist(sh0, a, m0.f, m0.t));
 }
 /* أخطاء الطلاب السابقة في الكلمة نفسها (السورة والآية وموضع الكلمة نفسها) */
 function wordHist(sh, a, f, t) {
@@ -1970,9 +2032,13 @@ function bindAyat(ay) {
     if (vb) {
       const row = vb.closest('.mark'), open = $('.mvlist', row); $$('#ayat .mvlist').forEach(x => x.remove()); if (open) return;
       const m = marksOf(rec(), a)[+vb.dataset.m], h = wordHist(cur(), a, m.f, m.t);
-      row.insertAdjacentHTML('beforeend', `<div class="mvlist"><b>أخطأ فيها ${h.n} ${h.n === 1 ? 'طالب' : 'طلاب'} من قبل</b>${h.vs.length ? h.vs.map(([x, c]) => `<button type="button" class="mvopt" data-x="${esc(x)}"><span>${xHtml(x)}</span><small>${c}×</small></button>`).join('') : '<small>لم تُكتب طريقة نطقهم.</small>'}</div>`);
+      row.insertAdjacentHTML('beforeend', mvListHtml(h));
       return;
     }
+    const ve = e.target.closest('.mvedit');
+    if (ve) { const r0 = ve.closest('.mvrow'); r0.innerHTML = `<input class="mvin" value="${esc(xPlain(ve.dataset.x))}" data-old="${esc(ve.dataset.x)}"><button type="button" class="mvok" title="حفظ">✓</button>`; const i0 = $('.mvin', r0); i0.focus(); i0.select(); return; }
+    const vk = e.target.closest('.mvok');
+    if (vk) { mvRename(a, vk.closest('.mark'), $('.mvin', vk.closest('.mvrow'))); return; }
     const vo = e.target.closest('.mvopt');
     if (vo) { const row = vo.closest('.mark'), r = rec(); r.w[a][+row.dataset.m].x = vo.dataset.x; changed(); redraw(a, li.classList.contains('notemode') ? 'note' : li.classList.contains('revmode') ? 'rev' : 'err'); return; }
     if (e.target.closest('.rvdel')) { const r = rec(); if (r.rv) { delete r.rv[a]; if (!Object.keys(r.rv).length) delete r.rv; } changed(); redraw(a, li.classList.contains('notemode') ? 'note' : li.classList.contains('revmode') ? 'rev' : li.classList.contains('marking') ? 'err' : false); return; }
@@ -2028,6 +2094,9 @@ function onKey(e) {
     return;
   }
   if (inp && e.key === 'Enter') { e.preventDefault(); changed(); }
+  const mvi = e.target.closest && e.target.closest('.mvin');
+  if (mvi && e.key === 'Enter') { e.preventDefault(); mvRename(+mvi.closest('li').dataset.a, mvi.closest('.mark'), mvi); }
+  if (mvi && e.key === 'Escape') { e.preventDefault(); const row = mvi.closest('.mark'), m0 = marksOf(rec(), +mvi.closest('li').dataset.a)[+row.dataset.m]; $('.mvlist', row).outerHTML = mvListHtml(wordHist(cur(), +mvi.closest('li').dataset.a, m0.f, m0.t)); }
   if (inp && (e.ctrlKey || e.metaKey) && !e.shiftKey && /^[zZئ]$/.test(e.key)) { e.stopPropagation(); if (undoRed(inp)) e.preventDefault(); }
 }
 function changed() {
