@@ -311,7 +311,7 @@ kbd{font-family:inherit;font-size:.8rem;border:1px solid var(--line-2);border-bo
 .ayat{list-style:none;margin:0;padding:0}
 .ayat.dim{opacity:.45}
 /* الآية: زر ثلاثي الأبعاد */
-.ayah{display:grid;grid-template-columns:64px minmax(0,1fr) 78px;gap:10px 14px;align-items:stretch;padding:18px 10px 16px}
+.ayah{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 14px;align-items:stretch;padding:18px 10px 16px}
 .ayah + .ayah{border-top:1px dashed color-mix(in srgb,var(--gold-2) 30%,transparent)}
 .anum-box{display:grid;place-content:center;justify-items:center;border:1.5px solid color-mix(in srgb,var(--gold-2) 70%,transparent);background:linear-gradient(180deg,var(--gold-l),color-mix(in srgb,var(--gold-l) 40%,var(--surface)));border-radius:16px;color:var(--gold);padding:8px 4px;margin-bottom:6px}
 .anum-box small{font-size:.72rem;font-weight:700;opacity:.85}
@@ -419,7 +419,7 @@ body.aud-prev #ayat .w.bad{cursor:pointer;outline:2px solid #2F6FB5;outline-offs
 .legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-inline-end:6px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 @container (max-width:560px){
-  .ayah{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"num . err" "btn btn btn" "marks marks marks";gap:12px 8px;padding:16px 2px 14px;align-items:center}
+  .ayah{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num ." "btn btn" "marks marks";gap:12px 8px;padding:16px 2px 14px;align-items:center}
   .anum-box{grid-area:num;display:flex;align-items:baseline;gap:6px;margin:0;padding:3px 14px;border-radius:999px}
   .anum-box b{font-size:22px}
   .ebtn{grid-area:err;display:flex;align-items:center;gap:6px;margin:0;padding:7px 14px;border-radius:999px;font-size:.86rem}
@@ -1037,6 +1037,25 @@ body{padding-bottom:0}
 .nd-pick .nd-pick-new{color:var(--accent);background:transparent;border-style:dashed}
 @media (max-width:1100px){ #note-dlg .nd-cols{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:760px){ #note-dlg .nd-cols{grid-template-columns:minmax(0,1fr)} }
+
+/* أزرار الأوضاع في الشريط الثابت */
+.sb-name .sb-modes{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+@media (min-width:901px){ .sb-name{flex-wrap:nowrap} .sb-name .prog{flex:1 1 60px;min-width:60px} .sb-name .prog small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .sb-name .sb-modes{flex:none;flex-wrap:nowrap} .sb-name b{flex:0 1 auto} }
+@media (min-width:901px) and (max-width:1300px){ .mbtn{padding:5px 9px;font-size:.84rem} .sb-name .prog small{display:none} }
+.mbtn{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:11px;padding:6px 13px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 var(--line-2);transition:transform .1s}
+.mbtn:active{transform:translateY(2px);box-shadow:none}
+.mbtn.m-err{border-color:#F2D16B;color:#8A6400;background:#FFF8DB}
+.mbtn.m-err[aria-pressed="true"]{background:#F5C518;border-color:#D4A60E;color:#3A2A00;box-shadow:0 3px 0 #B98C00}
+.mbtn.m-tz{border-color:#9DBCF0;color:#1D4ED8;background:#EEF4FF}
+.mbtn.m-tz[aria-pressed="true"]{background:#2563EB;border-color:#1D4ED8;color:#fff;box-shadow:0 3px 0 #1E3A8A}
+.mbtn.m-rev{border-color:#E9C37A;color:#9A5B00;background:#FFF5E0}
+.mbtn.m-rev[aria-pressed="true"]{background:#E59A12;border-color:#C98208;color:#fff;box-shadow:0 3px 0 #9A5B00}
+.mbtn.m-note{border-color:#B5CDEA;color:#1F4E86;background:#EEF5FE}
+.mbtn.m-note[aria-pressed="true"]{background:#2F6FB5;border-color:#245A94;color:#fff;box-shadow:0 3px 0 #1F4E86}
+:root[data-mode="dark"] .mbtn{background:var(--surface)}
+.ayah .w.tzw{box-shadow:inset 0 -4px 0 #2563EB;border-radius:6px;background:rgba(37,99,235,.18)}
+.ayah.tzmode .w{outline:1px dashed rgba(37,99,235,.55)}
+@media (max-width:760px){ .sb-name .sb-modes{margin-inline-start:0;width:100%} .mbtn{flex:1;padding:6px 4px;font-size:.82rem} }
 </style>
 <script>(function(){var m;try{m=localStorage.getItem('tasmee3-theme')}catch(e){}if(m==='light'||m==='dark')document.documentElement.dataset.theme=m;var d=m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.mode=d?'dark':'light'})()</script>
 </head>
@@ -1460,9 +1479,7 @@ function rRecite() {
     const st = studs.find(s => s.id === S.ui.student), idx = studs.indexOf(st);
     const r = (st && sh.recs[st.id]) || { s: {}, e: {} };
     let rows = '';
-    const mk = MK && MK.sh === sh.id && MK.st === S.ui.student ? MK : null;
-    if (!mk) MK = null;
-    for (let a = sh.from; a <= sh.to; a++) rows += ayahRow(sh, r, a, mk && mk.a === a ? mk.mode : false);
+    for (let a = sh.from; a <= sh.to; a++) rows += ayahRow(sh, r, a, MODE);
     html += `<div class="work${S.ui.rosterFold ? ' folded' : ''}"${S.ui.rosterW ? ` style="--rw:${S.ui.rosterW}px"` : ''}><div class="rsz" id="r-rsz" title="اسحب لتعريض قائمة الطلاب أو تضييقها · ضغطتان لإرجاعها" aria-hidden="true"></div>
       <aside class="panel roster" aria-label="قائمة الطلاب">
         <div class="rhead"><b>الطلاب</b><small id="r-done">${doneTxt(sh, studs)}</small><button type="button" class="rfold" id="r-fold" title="طي قائمة الطلاب" aria-label="طي قائمة الطلاب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/><path d="m9 10 2 2-2 2"/></svg></button><div class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="sq-in" type="search" placeholder="ابحث عن طالب في كل الشعب…" aria-label="البحث عن طالب بالاسم في كل الشعب" autocomplete="off"><ul class="sq-list" role="listbox"></ul></div></div>
@@ -1529,6 +1546,7 @@ function rRecite() {
   $('#r-rec').addEventListener('click', () => $('#r-recf').click());
   $('#r-recf').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) audLoad(f, true); e.target.value = ''; });
   audAttach();
+  { const sb = $('#sbar'); if (sb) { sb.addEventListener('pointerdown', e => { const b = e.target.closest('.mbtn'); if (b && e.button === 0) { e.preventDefault(); setMode(b.dataset.mode); } }); sb.addEventListener('click', e => { const b = e.target.closest('.mbtn'); if (b && e.detail === 0) setMode(b.dataset.mode); }); } }
   $('#absent').addEventListener('click', e => {
     const r = rec(); r.absent = !r.absent;
     if (r.absent && !r.date) r.date = $('#r-sdate').value || today();
@@ -1789,8 +1807,8 @@ const doneTxt = (sh, studs) => { let d = 0, ab = 0; studs.forEach(s => { const k
 const ICON_ERR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 function wordsHtml(sh, r, a) {
   const bad = new Set(), tt = new Set(); marksOf(r, a).forEach(m => { for (let i = m.f; i <= m.t; i++) { bad.add(i); if (m.t0 != null) tt.add(i); } });
-  const rv = new Set(rvOf(r, a)), nw = new Set(r.nw && Array.isArray(r.nw[a]) ? r.nw[a] : []);
-  return wordsOf(sh, a).map((w, i) => `<span class="w${bad.has(i) ? ' bad' : ''}${rv.has(i) ? ' rvw' : ''}${nw.has(i) ? ' ntw' : ''}${tt.has(i) ? ' tt' : ''}" data-i="${i}">${esc(w)}</span>`).join(' ');
+  const rv = new Set(rvOf(r, a)), nw = new Set(r.nw && Array.isArray(r.nw[a]) ? r.nw[a] : []), tz = new Set(r.tz && Array.isArray(r.tz[a]) ? r.tz[a] : []);
+  return wordsOf(sh, a).map((w, i) => `<span class="w${bad.has(i) ? ' bad' : ''}${rv.has(i) ? ' rvw' : ''}${nw.has(i) ? ' ntw' : ''}${tz.has(i) ? ' tzw' : ''}${tt.has(i) ? ' tt' : ''}" data-i="${i}">${esc(w)}</span>`).join(' ');
 }
 const PEN_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
 const mvListHtml = h => `<div class="mvlist"><b>أخطأ فيها ${h.n} ${h.n === 1 ? 'طالب' : 'طلاب'} من قبل</b>${h.vs.length ? h.vs.map(([x, c]) => `<div class="mvrow"><button type="button" class="mvopt" data-x="${esc(x)}"><span>${xHtml(x)}</span><small>${c}×</small></button><button type="button" class="mvedit" data-x="${esc(x)}" title="تعديل">${PEN_S}</button></div>`).join('') : '<small>لم تُكتب طريقة نطقهم.</small>'}</div>`;
@@ -1855,13 +1873,20 @@ function marksHtml(r, a, marking) {
   return hint + old.concat(ms).join('') + rvRow;
 }
 /* وضع تصحيح الخطأ المفتوح: يبقى بعد إعادة رسم الصفحة (الرجوع من نافذة أخرى أو وصول مزامنة) */
-let MK = null;
+/* وضع الضغط على الكلمات (خطأ النطق، يراجَع، ملاحظة، تذكير): يعمل على كل الآيات حتى يُضغط زره مرة أخرى */
+let MODE = null;
+const MODES = [['err', 'خطأ النطق'], ['tz', 'تذكير'], ['rev', 'يراجَع'], ['note', 'ملاحظة']];
+const modesHtml = () => `<div class="sb-modes" role="group" aria-label="وضع الضغط على الكلمات">${MODES.map(([k, l]) => `<button type="button" class="mbtn m-${k}" data-mode="${k}" aria-pressed="${MODE === k}">${l}</button>`).join('')}</div>`;
+function setMode(m) {
+  MODE = MODE === m ? null : m;
+  $$('#sbar .mbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === MODE)));
+  $$('#ayat li.ayah').forEach(li => redraw(+li.dataset.a));
+}
 function ayahRow(sh, r, a, marking) {
   const v = r.s[a], n = errCount(r, a);
-  return `<li class="ayah${marking ? ' marking' : ''}${marking === 'rev' ? ' revmode' : ''}${marking === 'note' ? ' notemode' : ''}" data-a="${a}">
+  return `<li class="ayah${marking ? ' marking' : ''}${marking === 'rev' ? ' revmode' : ''}${marking === 'note' ? ' notemode' : ''}${marking === 'tz' ? ' tzmode' : ''}" data-a="${a}">
     <div class="anum-box" aria-hidden="true"><small>آية</small><b>${ar(a)}</b></div>
     <button type="button" class="abtn"${v != null ? ` data-v="${v}"` : ''} aria-label="الآية ${a}"><span class="aval"></span>${wordsHtml(sh, r, a)}</button>
-    <button type="button" class="ebtn${marking === 'rev' ? ' rev' : ''}${marking === 'note' ? ' nt' : ''}" aria-pressed="${!!marking}" aria-label="خطأ النطق في الآية ${a}">${ICON_ERR}<span>${marking === 'note' ? 'ملاحظة' : marking === 'rev' ? 'يراجَع' : 'خطأ النطق'}</span><em>${n ? '−' + n : ''}</em></button>
     <div class="marks">${marksHtml(r, a, marking)}</div>
   </li>`;
 }
@@ -1874,8 +1899,7 @@ function updRow(a) {
 }
 function redraw(a, marking, focusMark) {
   const li = liOf(a); if (!li) return;
-  if (marking) MK = { sh: cur().id, st: S.ui.student, a, mode: marking === true ? 'err' : marking };
-  else if (MK && MK.a === a) MK = null;
+  marking = MODE;
   li.outerHTML = ayahRow(cur(), rec(), a, marking);
   if (focusMark != null) { const inp = $(`#ayat li[data-a="${a}"] .mark[data-m="${focusMark}"] .mx`); if (inp) { inp.focus({ preventScroll: true }); mxCaret(inp, inp.textContent.length); } }
 }
@@ -1889,10 +1913,16 @@ function cycle(a) {
   if (v === 0) { delete r.s[a]; stamp(); updRow(a); changed(); return; } /* الضغطة الرابعة: بلا لون */
   setScore(a, v == null ? 2 : NEXTV[v]);
 }
-function setMarking(a, on) {
-  $$('#ayat li.marking').forEach(li => { if (+li.dataset.a !== a) redraw(+li.dataset.a, false); });
-  redraw(a, on);
-  if (!on) { const b = btnOf(a); if (b) b.focus({ preventScroll: true }); }
+function setMarking(a, on) { setMode(on || MODE || 'err'); }
+/* التذكير: الكلمة التي ذُكِّر فيها الطالب، والآية تأخذ درجة واحدة */
+function addTz(a, f, t) {
+  const r = rec(), set = new Set(r.tz && Array.isArray(r.tz[a]) ? r.tz[a] : []);
+  let all = true; for (let i = f; i <= t; i++) if (!set.has(i)) { all = false; break; }
+  for (let i = f; i <= t; i++) { if (all) set.delete(i); else set.add(i); }
+  r.tz = r.tz || {};
+  if (set.size) { r.tz[a] = [...set].sort((p, q) => p - q); r.s[a] = 1; }
+  else { delete r.tz[a]; if (!Object.keys(r.tz).length) delete r.tz; if (r.s[a] === 1) r.s[a] = 2; }
+  stamp(); updRow(a); changed(); redraw(a);
 }
 function addMark(a, f, t) {
   const sh = cur(), r = rec(), words = wordsOf(sh, a);
@@ -2063,7 +2093,6 @@ function bindAyat(ay) {
   ay.addEventListener('click', e => {
     const li = e.target.closest('li.ayah'); if (!li) return;
     const a = +li.dataset.a;
-    if (e.target.closest('.ebtn')) { setMarking(a, li.classList.contains('notemode') ? false : li.classList.contains('revmode') ? 'note' : li.classList.contains('marking') ? 'rev' : 'err'); return; }
     const vb = e.target.closest('.mvar');
     if (vb) {
       const row = vb.closest('.mark'), open = $('.mvlist', row); $$('#ayat .mvlist').forEach(x => x.remove()); if (open) return;
@@ -2079,7 +2108,7 @@ function bindAyat(ay) {
     if (vo) { const row = vo.closest('.mark'), r = rec(); r.w[a][+row.dataset.m].x = vo.dataset.x; changed(); redraw(a, li.classList.contains('notemode') ? 'note' : li.classList.contains('revmode') ? 'rev' : 'err'); return; }
     if (e.target.closest('.rvdel')) { const r = rec(); if (r.rv) { delete r.rv[a]; if (!Object.keys(r.rv).length) delete r.rv; } changed(); redraw(a, li.classList.contains('notemode') ? 'note' : li.classList.contains('revmode') ? 'rev' : li.classList.contains('marking') ? 'err' : false); return; }
     if (e.target.closest('.mdel')) { delMark(a, e.target.closest('.mark')); return; }
-    if (e.target.closest('.abtn') && !li.classList.contains('marking')) { $$('#ayat li.marking').forEach(x => redraw(+x.dataset.a, false)); cycle(a); }
+    if (e.target.closest('.abtn') && (!li.classList.contains('marking') || !e.target.closest('.w'))) cycle(a);
   });
   ay.addEventListener('input', e => { const inp = e.target.closest('.mx'); if (inp) { if (/[{}]/.test(inp.textContent)) { const c = mxChars(inp).filter(x => x.c !== '{' && x.c !== '}'); inp.innerHTML = xHtml(mxSer(c)); mxCaret(inp, c.length); } editMark(+inp.closest('li').dataset.a, inp); } });
   ay.addEventListener('focusout', e => { if (e.target.closest('.mx')) changed(); });
@@ -2097,8 +2126,8 @@ function bindAyat(ay) {
     if (w && drag.li.contains(w) && +w.dataset.i !== drag.e) { drag.e = +w.dataset.i; paintSel(); }
   });
   ['pointerdown', 'click'].forEach(ev => ay.addEventListener(ev, e => { audPreview(e); }, true));
-  ay.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.li.classList.contains('notemode')) addNw(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else if (d.li.classList.contains('revmode')) addRv(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else addMark(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); });
-  ay.addEventListener('pointercancel', () => { if (drag) { const d = drag; drag = null; redraw(d.a, d.li.classList.contains('notemode') ? 'note' : d.li.classList.contains('revmode') ? 'rev' : 'err'); } });
+  ay.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.li.classList.contains('tzmode')) addTz(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else if (d.li.classList.contains('notemode')) addNw(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else if (d.li.classList.contains('revmode')) addRv(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); else addMark(d.a, Math.min(d.s, d.e), Math.max(d.s, d.e)); });
+  ay.addEventListener('pointercancel', () => { if (drag) { const d = drag; drag = null; redraw(d.a); } });
   /* تظليل الحرف الخطأ بالماوس داخل خانة ما قرأه الطالب: يتلوّن بالأحمر، وتظليله مرة أخرى يعيده */
   const markSel = () => {
     const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
@@ -2123,7 +2152,7 @@ function onKey(e) {
   if (btn) {
     const a = +btn.closest('li').dataset.a;
     if (e.key in DIG) { e.preventDefault(); setScore(a, DIG[e.key]); goNextAyah(a); return; }
-    if (e.key === 'Enter') { e.preventDefault(); setMarking(a, btn.closest('li').classList.contains('marking') ? false : 'err'); return; }
+    if (e.key === 'Enter') { e.preventDefault(); setMode('err'); return; }
     if (e.key === 'ArrowDown') { e.preventDefault(); goNextAyah(a); return; }
     if (e.key === 'ArrowUp') { e.preventDefault(); focusAyah(a - 1); return; }
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); const r = rec(); if (r.s[a] != null) { delete r.s[a]; updRow(a); changed(); } return; }
@@ -2159,7 +2188,7 @@ function barHtml(st, k) {
   const gc = k.ev ? gcls(k.g) : 'g-none';
   const fin = k.ev ? fmt(k.fin) : '—', lab = k.ev ? k.g.label : '—', oral = k.ev ? `${k.oral}<i> / 6</i>` : '—';
   return `<div class="sb-name"><b>${esc(st.name)}${k.absent ? '<span class="tag nh">لم يحفظ</span>' : ''}</b>
-      <div class="prog"><div class="track"><span style="width:${k.n ? k.done / k.n * 100 : 0}%"></span></div><small class="muted">قُيِّمت ${k.done} من ${k.n} آية</small></div></div>
+      <div class="prog"><div class="track"><span style="width:${k.n ? k.done / k.n * 100 : 0}%"></span></div><small class="muted">قُيِّمت ${k.done} من ${k.n} آية</small></div>${modesHtml()}</div>
     <div class="sb-cell sb-err"><small>أخطاء النطق</small><b>${k.err}</b></div>
     <div class="sb-grade ${gc}"><div><small>الدرجة النهائية</small><b>${fin}</b></div><div><small>التقدير</small><b>${lab}</b></div><div><small>درجة الشفوي</small><b>${oral}</b></div></div>`;
 }
@@ -2204,7 +2233,7 @@ function copyDlg(sh) {
     if (!ayat.length) { toast('اختر آية واحدة على الأقل', true); return; }
     const pick = o => o && ayat.reduce((t, a) => { if (o[a] != null) t[a] = JSON.parse(JSON.stringify(o[a])); return t; }, {});
     const full = ayat.length === sh.to - sh.from + 1;
-    const clip = { surah: sh.surah, from: sh.from, to: sh.to, src: c.students.find(s => s.id === sid).name, ayat, full, s: pick(r.s), e: pick(r.e), w: pick(r.w), rv: pick(r.rv), nw: pick(r.nw) };
+    const clip = { surah: sh.surah, from: sh.from, to: sh.to, src: c.students.find(s => s.id === sid).name, ayat, full, s: pick(r.s), e: pick(r.e), w: pick(r.w), rv: pick(r.rv), nw: pick(r.nw), tz: pick(r.tz) };
     if (full) Object.assign(clip, { date: r.date || '', absent: !!r.absent, note: r.note || '' });
     try { localStorage.setItem('tasmee3-clip', JSON.stringify(clip)); } catch (e) {}
     m.remove(); toast('نُسخ ' + (full ? 'التقرير كاملاً' : ayat.length + ' آية') + ' من ' + clip.src);
@@ -2233,7 +2262,7 @@ function pasteDlg(sh) {
     const sid = sel.value; if (!sid) return;
     const r = sh.recs[sid] = sh.recs[sid] || { s: {}, e: {} };
     try { localStorage.setItem('tasmee3-unpaste', JSON.stringify({ sh: sh.id, sid, rec: JSON.parse(JSON.stringify(r)) })); } catch (e) {}
-    ['s', 'e', 'w', 'rv', 'nw'].forEach(k => {
+    ['s', 'e', 'w', 'rv', 'nw', 'tz'].forEach(k => {
       ayat.forEach(a => { const v = clip[k] && clip[k][a]; if (v != null) { r[k] = r[k] || {}; r[k][a] = JSON.parse(JSON.stringify(v)); } else if (r[k]) delete r[k][a]; });
       if (r[k] && k !== 's' && k !== 'e' && !Object.keys(r[k]).length) delete r[k];
     });
