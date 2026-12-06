@@ -262,8 +262,11 @@ body.rsz-drag{cursor:col-resize;-webkit-user-select:none;user-select:none}
 @media (min-width:901px) and (max-width:1400px){
   .stu-tools{padding:12px;gap:10px}
   .stu-tools input[type=date]{padding-inline:8px;font-size:.92rem}
-  .stu-acts .btn{padding-inline:10px;font-size:.88rem;gap:5px}
-  .stu-tools{grid-template-columns:minmax(108px,150px) minmax(0,1fr)}
+  .stu-acts .btn{padding-inline:8px;font-size:.82rem;gap:4px}
+  .stu-acts{gap:6px}
+  .stu-acts .sent-l{display:none}
+  .stu-acts .btn svg{width:15px;height:15px}
+  .stu-tools{grid-template-columns:minmax(104px,140px) minmax(0,1fr)}
   .stu-acts .btn svg{width:17px;height:17px}
 }
 .stu-acts .btn{min-height:46px}
@@ -1088,6 +1091,11 @@ body{padding-bottom:0}
 .ts-vs small{color:var(--muted);font-weight:700}
 @media (max-width:1100px){ .ts-cards{grid-template-columns:repeat(3,minmax(0,1fr))} .ts-grid{grid-template-columns:1fr} }
 @media (max-width:600px){ .ts-cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+.tag.ne{background:#EEF0F3;color:#475467;border:1px solid #D0D5DD;margin-inline-start:6px;vertical-align:middle}
+:root[data-mode="dark"] .tag.ne{background:rgba(255,255,255,.08);color:#C9D1DB;border-color:rgba(255,255,255,.2)}
+.btn.ne-btn{border:1.5px solid #D0D5DD;background:var(--surface);color:#475467;white-space:nowrap}
+.btn.ne-btn[aria-pressed="true"]{background:#475467;border-color:#344054;color:#fff;box-shadow:0 3px 0 #1D2939}
 </style>
 <script>(function(){var m;try{m=localStorage.getItem('tasmee3-theme')}catch(e){}if(m==='light'||m==='dark')document.documentElement.dataset.theme=m;var d=m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.mode=d?'dark':'light'})()</script>
 </head>
@@ -1529,6 +1537,7 @@ function rRecite() {
             <label class="fld f-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>تاريخ التقييم</span><input id="r-sdate" type="date" value="${r.date || today()}"></label>
             <div class="stu-acts">
             <button class="btn rec" id="r-rec" title="ارفع تسجيل تسميع الطالب لتربط كل خطأ بوقته في التسجيل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg> تسجيل</button><input type="file" id="r-recf" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.ogg,.opus,.amr,.3gp" hidden>
+            <button class="btn ne-btn" id="r-noerr" aria-pressed="${!!r.noerr}">لم تُدوَّن الأخطاء</button>
             <button class="btn note${r.note ? ' has' : ''}" id="r-note" title="${r.note ? esc(r.note) : 'ملاحظات تُرفق في التقرير ورسالة الواتساب'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg> ملاحظات</button><button class="btn pdf" id="r-pdf" title="تقرير تفصيلي عن تسميع الطالب">${PDF_ICON} تقرير PDF</button><button class="btn wa" id="r-wa">${WA_ICON} إرسال للواتساب</button>${sentBtn(sh, S.ui.student)}</div>
           </div>
         </div>
@@ -1577,6 +1586,7 @@ function rRecite() {
   $('#r-wa').addEventListener('click', () => { const st = cls(sh.classId).students.find(x => x.id === S.ui.student); sendWA(st, sheetReport(sh, st)); });
   $('#r-pdf').addEventListener('click', () => reportPDF(sh, S.ui.student));
   $('#r-note').addEventListener('click', openNote);
+  $('#r-noerr').addEventListener('click', e => { const r = rec(); if (r.noerr) delete r.noerr; else r.noerr = true; e.currentTarget.setAttribute('aria-pressed', String(!!r.noerr)); changed(); });
   $('#r-rec').addEventListener('click', () => $('#r-recf').click());
   $('#r-recf').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) audLoad(f, true); e.target.value = ''; });
   audAttach();
@@ -1832,7 +1842,7 @@ function markSent() {
 function sentBtn(sh, sid) {
   const r = sh.recs[sid] || {}, x = r.sent, now = r.absent ? 'لم يحفظ' : fmt(calc(sh, sid).fin);
   const was = x ? (x.a ? 'لم يحفظ' : fmt(x.v)) : '—', stale = x && was !== now;
-  return `<button class="btn sent${x ? ' on' : ''}${stale ? ' stale' : ''}" id="r-sent" title="${x ? 'سُجّلت في ' + esc(x.d) + (stale ? ' · الدرجة الحالية ' + now : '') + ' · اضغط لتسجيل الدرجة الحالية' : 'اضغط لتسجيل الدرجة الحالية'}">✓ تم إرسال الدرجة: <b>${was}</b>${stale ? '<small>الحالية ' + now + '</small>' : ''}</button>`;
+  return `<button class="btn sent${x ? ' on' : ''}${stale ? ' stale' : ''}" id="r-sent" title="${x ? 'سُجّلت في ' + esc(x.d) + (stale ? ' · الدرجة الحالية ' + now : '') + ' · اضغط لتسجيل الدرجة الحالية' : 'اضغط لتسجيل الدرجة الحالية'}">✓ <span class="sent-l">تم إرسال الدرجة: </span><b>${was}</b>${stale ? '<small>الحالية ' + now + '</small>' : ''}</button>`;
 }
 const stamp = () => { const r = rec(); if (!r.date) r.date = ($('#r-sdate') && $('#r-sdate').value) || today(); };
 const clearAbsent = () => {};
@@ -2216,12 +2226,13 @@ function pillHtml(k) {
   return `<span class="pill ${gcls(k.g)}">${fmt(k.fin)}</span>`;
 }
 function rosterItem(sh, s, i) {
-  return `<li data-s="${s.id}"${s.id === S.ui.student ? ' class="on"' : ''}><button type="button"><span class="av">${esc((s.name.trim()[0] || '؟'))}</span><span class="n">${i + 1}</span><span class="nm">${esc(s.name)}${calc(sh, s.id).absent ? ' <span class="tag nh">لم يحفظ</span>' : ''}${hasRv(sh.recs[s.id]) ? ' <span class="tag rv">يراجَع</span>' : ''}${S.sched && S.sched.plan && S.sched.plan[s.id] === today() ? ' <span class="tag td">موعده اليوم</span>' : ''}</span>${pillHtml(calc(sh, s.id))}</button></li>`;
+  return `<li data-s="${s.id}"${s.id === S.ui.student ? ' class="on"' : ''}><button type="button"><span class="av">${esc((s.name.trim()[0] || '؟'))}</span><span class="n">${i + 1}</span><span class="nm">${esc(s.name)}${calc(sh, s.id).absent ? ' <span class="tag nh">لم يحفظ</span>' : ''}${(sh.recs[s.id] || {}).noerr ? ' <span class="tag ne">لم تُدوَّن الأخطاء</span>' : ''}${hasRv(sh.recs[s.id]) ? ' <span class="tag rv">يراجَع</span>' : ''}${S.sched && S.sched.plan && S.sched.plan[s.id] === today() ? ' <span class="tag td">موعده اليوم</span>' : ''}</span>${pillHtml(calc(sh, s.id))}</button></li>`;
 }
 function barHtml(st, k) {
   const gc = k.ev ? gcls(k.g) : 'g-none';
   const fin = k.ev ? fmt(k.fin) : '—', lab = k.ev ? k.g.label : '—', oral = k.ev ? `${k.oral}<i> / 6</i>` : '—';
-  return `<div class="sb-name"><b>${esc(st.name)}${k.absent ? '<span class="tag nh">لم يحفظ</span>' : ''}</b>
+  const ne = ((cur() && cur().recs[st.id]) || {}).noerr;
+  return `<div class="sb-name"><b>${esc(st.name)}${k.absent ? '<span class="tag nh">لم يحفظ</span>' : ''}${ne ? '<span class="tag ne">لم تُدوَّن الأخطاء</span>' : ''}</b>
       <div class="prog"><div class="track"><span style="width:${k.n ? k.done / k.n * 100 : 0}%"></span></div><small class="muted">قُيِّمت ${k.done} من ${k.n} آية</small></div>${modesHtml()}</div>
     <div class="sb-cell sb-err"><small>أخطاء النطق</small><b>${k.err}</b></div>
     <div class="sb-grade ${gc}"><div><small>الدرجة النهائية</small><b>${fin}</b></div><div><small>التقدير</small><b>${lab}</b></div><div><small>درجة الشفوي</small><b>${oral}</b></div></div>`;
@@ -2332,7 +2343,7 @@ function rResults() {
       cells += `<td class="c${x != null ? ' c' + x : ''}${e.length ? ' e' : ''}"${e.length ? ` data-n="${'−' + en}" title="خطأ النطق: ${esc(e.join('، '))}"` : ''}>${x != null ? x : ''}</td>`;
     }
     const t = k.ev, gc = t ? gcls(k.g) : 'g-none';
-    return `<tr${t ? '' : ' class="nt"'}><td>${i + 1}</td><td class="nm"><button type="button" data-open="${s.id}">${esc(s.name)}</button>${k.absent ? '<span class="tag nh">لم يحفظ</span>' : ''}</td>
+    return `<tr${t ? '' : ' class="nt"'}><td>${i + 1}</td><td class="nm"><button type="button" data-open="${s.id}">${esc(s.name)}</button>${(sh.recs[s.id] || {}).noerr ? '<span class="tag ne">لم تُدوَّن الأخطاء</span>' : ''}${k.absent ? '<span class="tag nh">لم يحفظ</span>' : ''}</td>
       <td class="gr ${t ? gc : ''}">${t ? fmt(k.fin) : '—'}</td><td class="gr ${t ? gc : ''}">${t ? k.g.label : '—'}</td><td class="gr sep ${t ? gc : ''}">${t ? k.oral : '—'}</td>${cells}
       <td class="sum">${t ? k.sum : '—'}</td><td>${t ? fmt(k.pct) + '%' : '—'}</td><td>${t ? k.c2 : ''}</td><td>${t ? k.c1 : ''}</td><td>${t ? k.c0 : ''}</td><td class="err">${t ? k.err : ''}</td>
       <td class="rank">${rk[s.id] || ''}</td><td>${k.date || ''}</td><td>${waBtn('data-wa="' + s.id + '"', s)}</td></tr>`;
