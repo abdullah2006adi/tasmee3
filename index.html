@@ -1609,7 +1609,7 @@ function rRecite() {
 function bindStudentPick(sh) {
   if (!sh) return;
   const studs = cls(sh.classId).students, idx = studs.findIndex(s => s.id === S.ui.student);
-  const pick = id => { S.ui.student = id; save(); rRecite(); const sp = $('.sheet'); if (sp && sp.getBoundingClientRect().top < 0) window.scrollTo(0, sp.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0) - 12); const s1 = $('#ayat .abtn'); if (s1 && !matchMedia('(max-width:900px)').matches) s1.focus({ preventScroll: true }); };
+  const pick = id => { const ro0 = $('.roster'), ry = ro0 ? ro0.scrollTop : 0; S.ui.student = id; save(); rRecite(); { const ro1 = $('.roster'); if (ro1) ro1.scrollTop = ry; } const sp = $('.sheet'); if (sp && sp.getBoundingClientRect().top < 0) window.scrollTo(0, sp.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0) - 12); const s1 = $('#ayat .abtn'); if (s1 && !matchMedia('(max-width:900px)').matches) s1.focus({ preventScroll: true }); };
   const ro = $('#roster'); if (ro) ro.addEventListener('click', e => { const li = e.target.closest('li[data-s]'); if (li) pick(li.dataset.s); });
   const rs = $('#r-stu'); if (rs) rs.addEventListener('change', e => pick(e.target.value));
   const pv = $('#prev'), nx = $('#next');
