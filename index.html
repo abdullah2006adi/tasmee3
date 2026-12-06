@@ -1056,6 +1056,38 @@ body{padding-bottom:0}
 .ayah .w.tzw{box-shadow:inset 0 -4px 0 #2563EB;border-radius:6px;background:rgba(37,99,235,.18)}
 .ayah.tzmode .w{outline:1px dashed rgba(37,99,235,.55)}
 @media (max-width:760px){ .sb-name .sb-modes{margin-inline-start:0;width:100%} .mbtn{flex:1;padding:6px 4px;font-size:.82rem} }
+
+/* إحصاء التسميع */
+#v-tstats{display:grid;gap:18px}
+.ts-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ts-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:2px;box-shadow:0 3px 0 var(--line),0 12px 24px -18px rgba(0,0,0,.35)}
+.ts-card small{color:var(--muted);font-weight:700}
+.ts-card b{font-size:1.9rem;font-family:var(--f-num,inherit);color:var(--ink)}
+.ts-card em{font-style:normal;color:var(--muted);font-size:.8rem}
+.ts-card.c-err b{color:#B42318}.ts-card.c-tz b{color:#1D4ED8}.ts-card.c-0 b{color:#9B2C2C}
+.ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ts-sec h3{margin:0 0 12px;font-size:1.1rem}
+.ts-h{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ts-h h3{margin:0}
+.ts-grades{display:grid;gap:8px}
+.ts-grades > div{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;font-weight:700}
+.ts-hard{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.ts-hard li{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.ts-hard li b{min-width:56px}
+.ts-hard li span{color:var(--muted);font-size:.9rem}
+.ts-bar{position:relative;display:flex;align-items:center;min-width:110px;height:24px;border-radius:8px;background:var(--sunk);overflow:hidden}
+.ts-bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:8px;background:#F3B8B0}
+.ts-bar.tz i{background:#B7CCF7}.ts-bar.z i{background:#E8B4B4}.ts-bar.g i{background:#BFE3D2}
+.ts-bar b{position:relative;padding-inline-start:8px;font-size:.88rem}
+.ts-t td,.ts-t th{text-align:center}
+.ts-wd{font-family:var(--f-quran);font-size:22px;color:var(--ink);white-space:nowrap}
+.ts-vs{text-align:right !important}
+.ts-vs span{display:inline-flex;align-items:center;gap:6px;margin:3px 4px;padding:3px 10px;border-radius:999px;background:var(--sunk);border:1px solid var(--line)}
+.ts-vs em{font-style:normal;font-size:1.02rem}
+.ts-vs .xr{color:#D92D20;font-weight:800}
+.ts-vs small{color:var(--muted);font-weight:700}
+@media (max-width:1100px){ .ts-cards{grid-template-columns:repeat(3,minmax(0,1fr))} .ts-grid{grid-template-columns:1fr} }
+@media (max-width:600px){ .ts-cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
 </style>
 <script>(function(){var m;try{m=localStorage.getItem('tasmee3-theme')}catch(e){}if(m==='light'||m==='dark')document.documentElement.dataset.theme=m;var d=m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.mode=d?'dark':'light'})()</script>
 </head>
@@ -1069,6 +1101,7 @@ body{padding-bottom:0}
     <button class="tab" role="tab" data-tab="recite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span>التسميع</span></button>
     <button class="tab" role="tab" data-tab="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5v10M15 9.5v10"/></svg><span>النتائج</span></button>
     <button class="tab" role="tab" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx="1"/><rect x="10.5" y="7" width="3" height="10.5" rx="1"/><rect x="15.5" y="13" width="3" height="4.5" rx="1"/></svg><span>إحصاء الشُّعب</span></button>
+    <button class="tab" role="tab" data-tab="tstats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2.5z"/><path d="M8 13l2.5-3 2 2 3-4"/></svg><span>إحصاء التسميع</span></button>
     <button class="tab" role="tab" data-tab="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg><span>المواعيد</span></button>
     <button class="tab" role="tab" data-tab="classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.3.2 4 1.8 4.7 4.8"/></svg><span>الشُّعب</span></button>
   </nav>
@@ -1083,6 +1116,7 @@ body{padding-bottom:0}
   <section id="v-recite" class="view" hidden></section>
   <section id="v-results" class="view" hidden></section>
   <section id="v-stats" class="view" hidden></section>
+  <section id="v-tstats" class="view" hidden></section>
   <section id="v-sched" class="view" hidden></section>
   <p class="foot">البيانات محفوظة في هذا المتصفح، وفي حسابك عند تفعيل المزامنة.</p>
 </main>
@@ -1243,10 +1277,10 @@ function render() {
   $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.ui.tab)));
   $$('.view').forEach(v => v.hidden = v.id !== 'v-' + S.ui.tab);
   $('#demo-banner').hidden = !S.classes.some(c => c.demo);
-  const PG = { recite: ['التسميع', 'سجّل تسميع كل طالب آية آية'], results: ['النتائج', 'درجات الشعبة في كل سورة، والتصدير إلى Excel'], stats: ['إحصاء الشُّعب', 'نِسب الشعب والطلاب المتميزون'], sched: ['المواعيد', 'توزيع مواعيد التسميع على الطلاب حسب مستوياتهم وإبلاغهم بها'], classes: ['الشُّعب', 'الشعب وأسماء الطلاب وأرقام أولياء الأمور والإعدادات'] }[S.ui.tab];
+  const PG = { recite: ['التسميع', 'سجّل تسميع كل طالب آية آية'], results: ['النتائج', 'درجات الشعبة في كل سورة، والتصدير إلى Excel'], stats: ['إحصاء الشُّعب', 'نِسب الشعب والطلاب المتميزون'], tstats: ['إحصاء التسميع', ''], sched: ['المواعيد', 'توزيع مواعيد التسميع على الطلاب حسب مستوياتهم وإبلاغهم بها'], classes: ['الشُّعب', 'الشعب وأسماء الطلاب وأرقام أولياء الأمور والإعدادات'] }[S.ui.tab];
   $('#pgTitle').textContent = PG[0]; $('#pgSub').textContent = PG[1];
   IGN = S.ui.tab === 'results' && !!S.ui.noErr;
-  ({ classes: rClasses, recite: rRecite, results: rResults, stats: rStats, sched: rSched })[S.ui.tab]();
+  ({ classes: rClasses, recite: rRecite, results: rResults, stats: rStats, tstats: rTstats, sched: rSched })[S.ui.tab]();
   setHdr();
 }
 $$('.tab').forEach(b => b.addEventListener('click', () => { S.ui.tab = b.dataset.tab; save(); render(); window.scrollTo(0, 0); }));
@@ -2804,6 +2838,76 @@ function exportClassXlsx(c) {
 }
 
 /* ---------- view: class statistics ---------- */
+/* ---------- view: إحصاء التسميع (لكل آية وكلمة وطريقة نطق) ---------- */
+function tsData(surah, cid) {
+  const D = { students: 0, sum: 0, err: 0, tz: 0, c0: 0, absent: 0, grades: {}, ay: {}, wd: {} };
+  const ay = a => D.ay[a] = D.ay[a] || { a, n: 0, c2: 0, c1: 0, c0: 0, err: 0, tz: 0, rv: 0, nt: 0 };
+  const wd = (a, f, t, w) => { const k = a + ':' + f + ':' + t; return D.wd[k] = D.wd[k] || { a, f, t, w, err: 0, tz: 0, rv: 0, nt: 0, vs: {} }; };
+  S.sheets.forEach(sh => {
+    if (sh.surah !== surah || (cid !== 'all' && sh.classId !== cid)) return;
+    const c = cls(sh.classId); if (!c) return;
+    c.students.forEach(st => {
+      const r = sh.recs[st.id], k = calc(sh, st.id); if (!r || !k.ev) return;
+      D.students++; D.sum += k.fin; D.err += k.err; if (k.absent) D.absent++; D.grades[k.g.label] = (D.grades[k.g.label] || 0) + 1;
+      const words = a => wordsOf(sh, a);
+      for (let a = sh.from; a <= sh.to; a++) {
+        const v = r.s[a], A = ay(a);
+        if (v != null) { A.n++; if (v === 2) A.c2++; else if (v === 1) { A.c1++; D.tz++; } else if (v === 0) { A.c0++; D.c0++; } }
+        A.err += errCount(r, a);
+        marksOf(r, a).forEach(m => { const W = wd(a, m.f, m.t, m.w || words(a).slice(m.f, m.t + 1).join(' ')); W.err++; const x = String(m.x || '').trim(); if (xPlain(x).trim()) W.vs[x] = (W.vs[x] || 0) + 1; });
+        const one = (key, prop) => ((r[key] && r[key][a]) || []).forEach(i => { const W = wd(a, i, i, words(a)[i] || ''); W[prop]++; A[prop]++; });
+        one('tz', 'tz'); one('rv', 'rv'); one('nw', 'nt');
+      }
+    });
+  });
+  return D;
+}
+function rTstats() {
+  const v = $('#v-tstats');
+  const surahs = [...new Set(S.sheets.map(x => x.surah))].sort((a, b) => a - b);
+  if (!surahs.length) { v.innerHTML = '<section class="panel"><p class="empty">لا توجد كشوف تسميع بعد.</p></section>'; return; }
+  const su = surahs.includes(S.ui.tsSurah) ? S.ui.tsSurah : surahs[surahs.length - 1];
+  const cids = [...new Set(S.sheets.filter(x => x.surah === su).map(x => x.classId))];
+  const cid = S.ui.tsClass && (S.ui.tsClass === 'all' || cids.includes(S.ui.tsClass)) ? S.ui.tsClass : 'all';
+  const D = tsData(su, cid), AY = Object.values(D.ay).sort((p, q) => p.a - q.a), WD = Object.values(D.wd);
+  const ws = S.ui.tsSort || 'err';
+  WD.sort((p, q) => (q[ws] - p[ws]) || (q.err - p.err) || (p.a - q.a) || (p.f - q.f));
+  const maxE = Math.max(1, ...AY.map(x => x.err)), maxW = Math.max(1, ...WD.map(x => x[ws]));
+  const bar = (n, m, cl) => `<span class="ts-bar ${cl}"><i style="width:${Math.round(n / m * 100)}%"></i><b>${n || '—'}</b></span>`;
+  const showAll = !!S.ui.tsAll, WL = WD.filter(x => x[ws] > 0), shown = showAll ? WL : WL.slice(0, 40);
+  const hard = AY.slice().sort((p, q) => (q.err + q.c1 * 1 + q.c0 * 2) - (p.err + p.c1 + p.c0 * 2)).filter(x => x.err + x.c1 + x.c0).slice(0, 5);
+  const GL = ['ممتاز', 'جيد جداً', 'جيد', 'مقبول', 'ضعيف'];
+  v.innerHTML = `
+    <section class="panel bar">
+      <label class="fld grow"><span>السورة</span><select id="ts-s">${surahs.map(n => `<option value="${n}"${n === su ? ' selected' : ''}>${n}. ${esc(sname(n))}</option>`).join('')}</select></label>
+      <label class="fld grow"><span>الشعبة</span><select id="ts-c"><option value="all">جميع الشعب</option>${cids.map(id => `<option value="${id}"${id === cid ? ' selected' : ''}>${esc(cname(cls(id)))}</option>`).join('')}</select></label>
+    </section>
+    <div class="ts-cards">
+      <div class="ts-card"><small>الطلاب المقيَّمون</small><b>${D.students}</b></div>
+      <div class="ts-card"><small>متوسط الدرجة</small><b>${D.students ? fmt(D.sum / D.students) : '—'}</b></div>
+      <div class="ts-card c-err"><small>أخطاء النطق</small><b>${D.err}</b><em>${D.students ? fmt(D.err / D.students) + ' لكل طالب' : ''}</em></div>
+      <div class="ts-card c-tz"><small>مرات التذكير</small><b>${D.tz}</b></div>
+      <div class="ts-card c-0"><small>آيات لم تُسمَّع</small><b>${D.c0}</b></div>
+      <div class="ts-card"><small>لم يحفظ</small><b>${D.absent}</b></div>
+    </div>
+    <div class="ts-grid">
+      <section class="panel ts-sec"><h3>توزيع التقديرات</h3><div class="ts-grades">${GL.map(l => `<div><span>${l}</span>${bar(D.grades[l] || 0, Math.max(1, D.students), 'g')}</div>`).join('')}</div></section>
+      <section class="panel ts-sec"><h3>أصعب الآيات</h3>${hard.length ? `<ol class="ts-hard">${hard.map(x => `<li><b>آية ${x.a}</b><span>أخطاء النطق: ${x.err} · تذكير: ${x.c1} · لم يُسمَّع: ${x.c0}</span></li>`).join('')}</ol>` : '<p class="empty">لا توجد بيانات بعد.</p>'}</section>
+    </div>
+    <section class="panel ts-sec"><h3>الآيات</h3><div class="tscroll"><table class="res ts-t">
+      <thead><tr><th>الآية</th><th>قُيِّمت</th><th>بلا تذكير</th><th>تذكير</th><th>لم يُسمَّع</th><th>أخطاء النطق</th><th>يراجَع</th><th>ملاحظة</th></tr></thead>
+      <tbody>${AY.map(x => `<tr><td><b>${x.a}</b></td><td>${x.n}</td><td>${x.c2}</td><td>${bar(x.c1, Math.max(1, x.n), 'tz')}</td><td>${bar(x.c0, Math.max(1, x.n), 'z')}</td><td>${bar(x.err, maxE, 'e')}</td><td>${x.rv || '—'}</td><td>${x.nt || '—'}</td></tr>`).join('')}</tbody></table></div></section>
+    <section class="panel ts-sec"><div class="ts-h"><h3>الكلمات</h3><label class="fld"><span>الترتيب حسب</span><select id="ts-sort">${[['err', 'أخطاء النطق'], ['tz', 'التذكير'], ['rv', 'يراجَع'], ['nt', 'ملاحظة']].map(([k, l]) => `<option value="${k}"${k === ws ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
+      ${WL.length ? `<div class="tscroll"><table class="res ts-t ts-w">
+      <thead><tr><th>الكلمة</th><th>الآية</th><th>أخطاء النطق</th><th>تذكير</th><th>يراجَع</th><th>ملاحظة</th><th>كيف قرأها الطلاب</th></tr></thead>
+      <tbody>${shown.map(x => { const vs = Object.entries(x.vs).sort((p, q) => q[1] - p[1]); return `<tr><td class="ts-wd">${esc(x.w)}</td><td>${x.a}</td><td>${bar(x.err, ws === 'err' ? maxW : Math.max(1, x.err), 'e')}</td><td>${x.tz || '—'}</td><td>${x.rv || '—'}</td><td>${x.nt || '—'}</td><td class="ts-vs">${vs.length ? vs.map(([t, n]) => `<span><em>${xHtml(t)}</em><small>${n}</small></span>`).join('') : '—'}</td></tr>`; }).join('')}</tbody></table></div>
+      ${WL.length > 40 ? `<button type="button" class="btn ghost" id="ts-all">${showAll ? 'عرض أول 40' : 'عرض الكل (' + WL.length + ')'}</button>` : ''}` : '<p class="empty">لا توجد كلمات مسجّلة بعد.</p>'}
+    </section>`;
+  $('#ts-s', v).addEventListener('change', e => { S.ui.tsSurah = +e.target.value; save(); rTstats(); });
+  $('#ts-c', v).addEventListener('change', e => { S.ui.tsClass = e.target.value; save(); rTstats(); });
+  $('#ts-sort', v).addEventListener('change', e => { S.ui.tsSort = e.target.value; save(); rTstats(); });
+  const all = $('#ts-all', v); if (all) all.addEventListener('click', () => { S.ui.tsAll = !S.ui.tsAll; save(); rTstats(); });
+}
 function rStats() {
   const v = $('#v-stats');
   if (!S.sheets.length) { v.innerHTML = '<section class="panel"><p class="empty">لا توجد كشوف بعد. افتح كشفاً من تبويب «التسميع».</p></section>'; return; }
