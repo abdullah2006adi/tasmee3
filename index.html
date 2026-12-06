@@ -1511,7 +1511,6 @@ function rRecite() {
       <label class="fi grow"><span>السورة</span><select id="r-surah">${Q.map((s, i) => `<option value="${i + 1}"${i + 1 === selS ? ' selected' : ''}>${i + 1}. ${s[0]} (${s[1].length} آية)</option>`).join('')}</select></label>
       <label class="fi sm"><span>من آية</span><input id="r-from" type="number" inputmode="numeric" min="1" max="${total}" value="${sh ? sh.from : 1}"></label>
       <label class="fi sm"><span>إلى آية</span><input id="r-to" type="number" inputmode="numeric" min="1" max="${total}" value="${sh ? sh.to : total}"></label>
-      <button class="btn primary" id="r-open">فتح الكشف</button>
       ${sh ? '' : `<div class="chips" id="r-chips">${chipsHtml(selC)}</div>`}
     </section>`;
 
@@ -1552,19 +1551,19 @@ function rRecite() {
       </section>
     </div>`;
   } else {
-    html += `<section class="panel"><div class="sq" style="max-width:520px;margin:0 auto 4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="sq-in" type="search" placeholder="ابحث عن طالب في كل الشعب…" aria-label="البحث عن طالب بالاسم في كل الشعب" autocomplete="off"><ul class="sq-list" role="listbox"></ul></div><p class="empty">اختر الشعبة والسورة ثم اضغط «فتح الكشف»، أو افتح كشفاً محفوظاً من الأعلى.</p></section>`;
+    html += `<section class="panel"><div class="sq" style="max-width:520px;margin:0 auto 4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input class="sq-in" type="search" placeholder="ابحث عن طالب في كل الشعب…" aria-label="البحث عن طالب بالاسم في كل الشعب" autocomplete="off"><ul class="sq-list" role="listbox"></ul></div><p class="empty">اختر الشعبة والسورة من الأعلى.</p></section>`;
   }
   v.innerHTML = html;
   setHdr();
 
-  $('#r-class').addEventListener('change', e => { S.ui.lastClass = e.target.value; const ch = $('#r-chips'); if (ch) { ch.innerHTML = chipsHtml(e.target.value); bindChips(); } save(); });
+  $('#r-class').addEventListener('change', e => { S.ui.lastClass = e.target.value; openSheet(); });
   $('#r-surah').addEventListener('change', e => {
     const n = +e.target.value, t = Q[n - 1][1].length;
     S.ui.lastSurah = n;
     const f = $('#r-from'), to = $('#r-to');
-    f.max = to.max = t; f.value = 1; to.value = t; save();
+    f.max = to.max = t; f.value = 1; to.value = t; save(); openSheet();
   });
-  $('#r-open').addEventListener('click', openSheet);
+  ['#r-from', '#r-to'].forEach(q => $(q).addEventListener('change', openSheet));
   bindChips();
   { const sp = $('#r-shpick'); if (sp) sp.addEventListener('change', e => { S.ui.sheet = e.target.value; S.ui.student = null; save(); rRecite(); }); }
   { const h = $('#r-rsz'), w = $('.work');
@@ -1685,7 +1684,7 @@ function openSheet() {
   if (!sh) { sh = { id: uid(), classId: cid, surah: su, from, to, date: today(), recs: {} }; S.sheets.push(sh); }
   S.ui.sheet = sh.id; S.ui.lastClass = cid; S.ui.lastSurah = su; S.ui.student = null;
   save(true); rRecite();
-  toast(isNew ? 'فُتح كشف جديد: سورة ' + sname(su) : 'فُتح الكشف المحفوظ');
+  if (isNew) toast('فُتح كشف جديد: سورة ' + sname(su));
 }
 const rec = () => { const sh = cur(); return sh.recs[S.ui.student] || (sh.recs[S.ui.student] = { s: {}, e: {} }); };
 /* التراجع: سجل حالات تسميع الطالب الحالي */
