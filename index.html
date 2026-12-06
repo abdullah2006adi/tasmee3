@@ -374,7 +374,10 @@ kbd{font-family:inherit;font-size:.8rem;border:1px solid var(--line-2);border-bo
 .mvopt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:1.05rem;cursor:pointer}
 .mvopt:hover{border-color:var(--accent);background:var(--accent-soft)}
 .mvopt small{color:var(--muted);font-size:.8rem}
-.mvrow{display:flex;gap:6px;align-items:stretch}
+.mvrow{display:flex;gap:6px;align-items:stretch;border-radius:12px}
+.mvrow .mvopt{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.mvrow.dragging{opacity:.4}
+.mvrow.over .mvopt{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 .mvrow .mvopt{flex:1;min-width:0}
 .mvedit,.mvok{flex:none;width:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
 .mvedit svg{width:16px;height:16px}
@@ -1792,6 +1795,39 @@ function wordsHtml(sh, r, a) {
 const PEN_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
 const mvListHtml = h => `<div class="mvlist"><b>أخطأ فيها ${h.n} ${h.n === 1 ? 'طالب' : 'طلاب'} من قبل</b>${h.vs.length ? h.vs.map(([x, c]) => `<div class="mvrow"><button type="button" class="mvopt" data-x="${esc(x)}"><span>${xHtml(x)}</span><small>${c}×</small></button><button type="button" class="mvedit" data-x="${esc(x)}" title="تعديل">${PEN_S}</button></div>`).join('') : '<small>لم تُكتب طريقة نطقهم.</small>'}</div>`;
 /* تعديل طريقة نطق مسجّلة: يتغيّر في كل التسميعات، وإن طابقت طريقة أخرى اندمجت معها */
+/* سحب طريقة نطق وإفلاتها فوق أخرى: تندمج فيها */
+function mvMerge(a, row, from, to) {
+  const sh0 = cur(), m0 = marksOf(rec(), a)[+row.dataset.m];
+  if (!m0 || from === to) return;
+  S.sheets.forEach(x => { if (x.surah !== sh0.surah) return; Object.values(x.recs || {}).forEach(r => marksOf(r, a).forEach(m => { if (m.f === m0.f && m.t === m0.t && String(m.x || '').trim() === from) m.x = to; })); });
+  save(); toast('اندمجت');
+  const L = $('.mvlist', row); if (L) L.outerHTML = mvListHtml(wordHist(sh0, a, m0.f, m0.t));
+}
+{ let md = null, ghost = null, block = false;
+  const rowAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.mvlist .mvrow'); };
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest && e.target.closest('.mvlist .mvopt'); if (!b) return;
+    md = { b, row: b.closest('.mvrow'), x: e.clientX, y: e.clientY, on: false, touch: e.pointerType === 'touch', t: null };
+    if (md.touch) md.t = setTimeout(() => { if (md) start(); }, 350);
+  });
+  const start = () => { md.on = true; md.row.classList.add('dragging'); ghost = document.createElement('div'); ghost.className = 'nd-ghost'; ghost.innerHTML = $('span', md.b).innerHTML; document.body.appendChild(ghost); ghost.style.left = md.x + 'px'; ghost.style.top = md.y + 'px'; };
+  document.addEventListener('pointermove', e => {
+    if (!md) return;
+    if (!md.on) { const d = Math.hypot(e.clientX - md.x, e.clientY - md.y); if (md.touch) { if (d > 10) { clearTimeout(md.t); md = null; } return; } if (d > 6) start(); else return; }
+    e.preventDefault(); ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+    const r = rowAt(e.clientX, e.clientY); $$('.mvrow.over').forEach(x => x !== r && x.classList.remove('over')); if (r && r !== md.row) r.classList.add('over');
+  }, { passive: false });
+  const end = e => {
+    if (!md) return; clearTimeout(md.t); const d = md; md = null;
+    if (ghost) { ghost.remove(); ghost = null; } $$('.mvrow.over,.mvrow.dragging').forEach(x => x.classList.remove('over', 'dragging'));
+    if (!d.on) return; block = true; setTimeout(() => { block = false; }, 50);
+    const r = e && rowAt(e.clientX, e.clientY); if (!r || r === d.row) return;
+    const from = $('.mvopt', d.row).dataset.x, to = $('.mvopt', r).dataset.x, mk = d.row.closest('.mark');
+    mvMerge(+mk.closest('li').dataset.a, mk, from, to);
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', () => end(null));
+  document.addEventListener('click', e => { if (block && e.target.closest && e.target.closest('.mvlist')) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
 function mvRename(a, row, inp) {
   const old = inp.dataset.old, nv0 = inp.value.trim(), sh0 = cur(), m0 = marksOf(rec(), a)[+row.dataset.m];
   if (!nv0) { inp.focus(); return; }
