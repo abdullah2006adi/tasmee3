@@ -2935,7 +2935,7 @@ function rStats() {
       if (!k.ev) return;
       if (k.absent) { p.ab++; all.ab++; }
       [p, all].forEach(x => { x.n++; x.sum += k.fin; x.dist[k.g.key]++; });
-      if (k.g.key === 'exc' || k.g.key === 'top') exc.push({ s, c, sh, k });
+      if ((k.g.key === 'exc' || k.g.key === 'top') && !(sh.recs[s.id] || {}).noerr) exc.push({ s, c, sh, k });
     });
   });
   const order = ['top', 'exc', 'vgood', 'good', 'mid', 'acc', 'weak'];
