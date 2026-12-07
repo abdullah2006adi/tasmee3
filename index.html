@@ -473,6 +473,7 @@ table.res{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular
 .modes{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:5px;border-radius:16px;flex-wrap:wrap;justify-self:start;box-shadow:var(--sh1)}
 .modes button{border:0;background:transparent;padding:8px 18px;border-radius:11px;cursor:pointer;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
 .modes button:hover{color:var(--ink)}
+.tys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.tys-grid label{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line-2);border-radius:10px}.tys-grid b{font-size:18px;min-width:16px;text-align:center}.tys-grid select{flex:1}
 .btn.noerr{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-weight:700}
 .noerr:hover{border-color:var(--accent)}
 .btn.noerr[aria-pressed="true"]{background:#FFF1D6;border-color:#E59A12;color:#8A5200}
@@ -1163,7 +1164,11 @@ const GRADES = [
   { min: 100, key: 'top', label: 'فائق', range: '100' }, { min: 90, key: 'exc', label: 'ممتاز', range: '90–99' }, { min: 80, key: 'vgood', label: 'جيد جداً', range: '80–89' }, { min: 60, key: 'good', label: 'جيد', range: '60–79' },
   { min: 40, key: 'mid', label: 'متوسط', range: '40–59' }, { min: 20, key: 'acc', label: 'مقبول', range: '20–39' }, { min: -1, key: 'weak', label: 'ضعيف', range: '0–19' }];
 const grade = f => GRADES.find(g => r1(f) >= g.min);
-const oralOf = f => { const x = r1(f); return x >= 80 ? 6 : x >= 70 ? 5 : x >= 60 ? 4 : x >= 40 ? 3 : x >= 20 ? 2 : x >= 1 ? 1 : 0; };
+const oralRaw = f => { const x = r1(f); return x >= 80 ? 6 : x >= 70 ? 5 : x >= 60 ? 4 : x >= 40 ? 3 : x >= 20 ? 2 : x >= 1 ? 1 : 0; };
+/* التيسير: رفع درجة الشفوي حسب جدول يحدده المعلم */
+const TYS0 = [3, 3, 3, 4, 5, 6, 6];
+const tys = () => (S.wa && S.wa.tys) || { on: false, map: TYS0.slice() };
+const oralOf = f => { const o = oralRaw(f), t = tys(); return t.on && Array.isArray(t.map) && t.map[o] != null ? t.map[o] : o; };
 const gcls = g => 'g-' + g.key;
 
 /* ---------- state ---------- */
@@ -2359,7 +2364,7 @@ function rResults() {
     <section class="panel bar">
       <label class="fld grow"><span>الكشف</span><select id="x-sheet">${S.sheets.map(s => `<option value="${s.id}"${s.id === sh.id ? ' selected' : ''}>${esc(sheetLabel(s))}</option>`).join('')}</select></label>
       <label class="fld"><span>ترتيب الجدول</span><select id="x-sort"><option value="list"${S.ui.resSort === 'list' ? ' selected' : ''}>حسب القائمة</option><option value="rank"${S.ui.resSort === 'rank' ? ' selected' : ''}>حسب أفضل تسميع</option></select></label>
-      ${noErrBtn()}
+      ${noErrBtn()}${tysBtn()}
       <button class="btn primary" id="x-xlsx">تصدير إلى Excel</button>
       <button class="btn ghost" id="x-copy" title="انسخ تسميع طالب كله أو آيات منه">نسخ التقرير</button>
       <button class="btn ghost" id="x-paste" title="الصق التسميع المنسوخ في طالب آخر"${CLIP() ? '' : ' disabled'}>لصق التقرير</button>
@@ -2706,7 +2711,18 @@ const modeBar = () => `<div class="modes" role="tablist" aria-label="طريقة 
     <button type="button" data-mode="review" aria-selected="${S.ui.resMode === 'review'}">الطلاب الذين يراجَعون</button></div>
     ${S.ui.noErr ? '<p class="noerr-note">الدرجات المعروضة الآن محسوبة دون خصم أخطاء النطق، وهذا في النتائج فقط؛ أما كشف التسميع والتقرير فيبقيان كما هما.</p>' : ''}`;
 const noErrBtn = () => `<button type="button" class="btn noerr" id="x-noerr" aria-pressed="${!!S.ui.noErr}" title="عند تفعيله تُحسب الدرجات من الآيات فقط، دون خصم أخطاء النطق">${S.ui.noErr ? '✓ ' : ''}بغض النظر عن أخطاء النطق</button>`;
+const tysBtn = () => `<button type="button" class="btn noerr" id="x-tys" aria-pressed="${!!tys().on}">${tys().on ? '✓ ' : ''}تيسير</button>`;
+function tysDlg() {
+  const t = tys(), map = (t.map || TYS0).slice();
+  const m = mdl(`<h3 style="margin:0 0 12px">تيسير درجة الشفوي</h3>
+    <div class="tys-grid">${[0, 1, 2, 3, 4, 5, 6].map(i => `<label><b>${i}</b><span>←</span><select data-i="${i}">${[0, 1, 2, 3, 4, 5, 6].map(v => `<option${v === map[i] ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn primary" data-on>تفعيل التيسير</button><button class="btn danger" data-off>تعطيل</button><button class="btn ghost" data-x>إغلاق</button></div>`);
+  const put = on => { const mp = [...m.querySelectorAll('select[data-i]')].map(x => +x.value); S.wa = S.wa || {}; S.wa.tys = { on, map: mp }; save(); m.remove(); render(); toast(on ? 'فُعِّل التيسير' : 'عُطِّل التيسير'); };
+  m.querySelector('[data-on]').addEventListener('click', () => put(true));
+  m.querySelector('[data-off]').addEventListener('click', () => put(false));
+}
 function bindModes() {
+  const ty = $('#x-tys'); if (ty) ty.addEventListener('click', tysDlg);
   const ne = $('#x-noerr'); if (ne) ne.addEventListener('click', () => { S.ui.noErr = !S.ui.noErr; IGN = S.ui.noErr; save(); rResults(); });
   $$('#v-results [data-mode]').forEach(b => b.addEventListener('click', () => { S.ui.resMode = b.dataset.mode; save(); rResults(); }));
 }
@@ -2732,7 +2748,7 @@ function rResultsReview() {
   v.innerHTML = `${modeBar()}
     <section class="panel bar">
       <label class="fld grow"><span>الشعبة</span><select id="rv-class"><option value="all"${F === 'all' ? ' selected' : ''}>جميع الشعب (${total})</option>${cnt.map(x => `<option value="${x.c.id}"${x.c.id === F ? ' selected' : ''}>${esc(cname(x.c))} (${x.n})</option>`).join('')}</select></label>
-      ${noErrBtn()}
+      ${noErrBtn()}${tysBtn()}
     </section>
     ${rows.length ? `<div class="tscroll"><table class="res rv">
       <thead><tr><th>م</th><th class="nm">اسم الطالب</th><th>الشعبة</th><th>السورة</th><th>الدرجة النهائية</th><th>التقدير</th><th>الآية - الكلمة</th><th>تاريخ التقييم</th><th>ملاحظات</th><th></th></tr></thead>
@@ -2780,7 +2796,7 @@ function rResultsClass() {
     <section class="panel bar">
       <label class="fld grow"><span>الشعبة</span><select id="xc-class">${withSheets.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(cname(x))}</option>`).join('')}</select></label>
       <label class="fld"><span>ترتيب الجدول</span><select id="xc-sort"><option value="list"${S.ui.resSort === 'list' ? ' selected' : ''}>حسب القائمة</option><option value="rank"${S.ui.resSort === 'rank' ? ' selected' : ''}>حسب أعلى متوسط</option></select></label>
-      ${noErrBtn()}
+      ${noErrBtn()}${tysBtn()}
       <button class="btn primary" id="xc-xlsx">تصدير إلى Excel</button>
     </section>
     <div class="tscroll"><table class="res">
